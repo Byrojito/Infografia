@@ -1,0 +1,3013 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sprint 2 · Equipo Electrochampeta · BITE.co</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════════
+   ROOT TOKENS — extraídos fielmente de la presentación
+   Cream #F5F2EE · Lavanda #B8A8D4 · Durazno #F0C8A8 · Rosa #E8B4BC
+   Azul pálido #A8C4E0 · Lila #C8B8E0 · Dark #1A1A1A
+════════════════════════════════════ */
+:root {
+  --cream:    #F5F2EE;
+  --lav:      #B8A8D4;
+  --peach:    #F0C8A8;
+  --rose:     #E8B4BC;
+  --sky:      #A8C4E0;
+  --lilac:    #C8B8E0;
+  --mint:     #B8D4C8;
+  --ink:      #1A1A1A;
+  --muted:    #8A8A8A;
+  --rule:     rgba(26,26,26,0.10);
+  --glass:    rgba(255,255,255,0.45);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── GRAIN TEXTURE ── */
+body::after {
+  content:'';
+  position:fixed; inset:0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events:none; z-index:9999;
+}
+
+/* ── MASTHEAD ── */
+.masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 1.4rem 4rem;
+  border-bottom: 1px solid var(--rule);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.masthead-logo {
+  font-size: 0.9rem;
+  color: var(--ink);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+/* ── STICKY NAV ── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 500;
+  background: rgba(245,242,238,0.88);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  gap: 0;
+  padding: 0 4rem;
+  overflow-x: auto;
+}
+
+nav a {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--muted);
+  padding: 0.85rem 1.2rem;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: color 0.2s, border-color 0.2s;
+}
+nav a:hover, nav a.active {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+/* ════════════════════════════════
+   HERO — sin imagen, solo tipografía y blobs
+════════════════════════════════ */
+#hero {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr auto;
+  padding: 5rem 4rem 3rem;
+  overflow: hidden;
+}
+
+.hero-blobs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.72;
+  animation: float var(--dur) ease-in-out infinite alternate;
+}
+.b1 { width:520px; height:520px; background:var(--lilac); top:-80px; right:-60px; --dur:13s; }
+.b2 { width:380px; height:380px; background:var(--peach);  bottom:40px; right:160px; --dur:9s; animation-delay:-3s; }
+.b3 { width:260px; height:260px; background:var(--rose);   top:40%;  right:5%;    --dur:11s; animation-delay:-7s; }
+
+@keyframes float {
+  from { transform: translate(0,0) scale(1); }
+  to   { transform: translate(24px,18px) scale(1.06); }
+}
+
+.hero-text {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  z-index: 2;
+}
+
+.hero-eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+
+.hero-h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3.6rem, 8vw, 8.5rem);
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.hero-h1 i {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.hero-deck {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-top: 1px solid var(--rule);
+  padding-top: 1.5rem;
+  margin-top: 3rem;
+  z-index: 2;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.hero-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.hero-stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.hero-stat-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hero-members {
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.8;
+  text-align: right;
+}
+
+/* ════════════════════════════════
+   SECTION SCAFFOLD
+════════════════════════════════ */
+section {
+  padding: 6rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 2rem;
+  margin-bottom: 4rem;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 1rem;
+}
+
+.section-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  min-width: 3rem;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5vw, 4.2rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.section-title i {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* ════════════════════════════════
+   § 01 — ASRs
+════════════════════════════════ */
+#asrs { background: var(--cream); }
+
+.asr-duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.asr-panel {
+  background: var(--cream);
+  padding: 3rem;
+  cursor: pointer;
+  transition: background 0.25s;
+  position: relative;
+}
+
+.asr-panel:hover { background: rgba(255,255,255,0.7); }
+
+.asr-panel-bg {
+  position: absolute;
+  top: 0; right: 0;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+
+.asr-panel:hover .asr-panel-bg { opacity: 0.5; }
+.asr-panel:nth-child(1) .asr-panel-bg { background: var(--lav); }
+.asr-panel:nth-child(2) .asr-panel-bg { background: var(--peach); }
+
+.asr-type {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.8rem;
+}
+
+.asr-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 2.5rem;
+}
+
+.asr-rows { display: flex; flex-direction: column; gap: 1.1rem; }
+
+.asr-row {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 1rem;
+  align-items: baseline;
+}
+
+.asr-key {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-top: 2px;
+}
+
+.asr-val {
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+.pill {
+  display: inline-block;
+  background: var(--ink);
+  color: var(--cream);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 0.2rem 0.7rem;
+  border-radius: 4px;
+  letter-spacing: 0.04em;
+}
+
+/* ════════════════════════════════
+   § 02 — TÁCTICAS
+   Diseño: tabla de doble entrada, cada táctica es una fila
+   con número, nombre, y descripción. Al hover se expande
+   hacia la derecha con un panel de detalle. Completamente
+   diferente a cualquier acordeón genérico.
+════════════════════════════════ */
+#tacticas {
+  background: linear-gradient(170deg, #eee8f8 0%, #f8ece8 60%, var(--cream) 100%);
+}
+
+.tactics-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tactics-table tbody tr {
+  border-top: 1px solid var(--rule);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.tactics-table tbody tr:last-child { border-bottom: 1px solid var(--rule); }
+.tactics-table tbody tr:hover { background: rgba(255,255,255,0.5); }
+
+.tactics-table td {
+  padding: 1.8rem 1.2rem;
+  vertical-align: middle;
+}
+
+.td-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  font-weight: 400;
+  color: rgba(26,26,26,0.10);
+  width: 80px;
+}
+
+.td-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  width: 300px;
+}
+
+.td-desc {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.65;
+  max-width: 500px;
+}
+
+.td-tag {
+  text-align: right;
+}
+
+.tactic-tag {
+  display: inline-block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.8rem;
+  border-radius: 100px;
+  border: 1px solid rgba(26,26,26,0.18);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* ════════════════════════════════
+   § 03 — DIAGRAMA DE COMPONENTES
+   Diseño: NO es un flowchart genérico.
+   Es un mapa arquitectural de 3 capas dibujado en SVG
+   con terminología de la presentación original.
+   Las capas son bandas horizontales con colores de la
+   paleta pastel. Los servicios son nodos de texto con
+   fondo translúcido. Las conexiones son líneas finas
+   con distinción sincrónica (sólida) / asincrónica (punteada).
+   Al hover en cada servicio aparece un tooltip flotante.
+   La decisión de diseño es: legibilidad > decoración.
+════════════════════════════════ */
+#componentes {
+  background: var(--cream);
+  padding-bottom: 2rem;
+}
+
+.comp-diagram-wrap {
+  position: relative;
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  overflow: hidden;
+  background: rgba(255,255,255,0.5);
+}
+
+.comp-diagram-title {
+  position: absolute;
+  top: 1.2rem; left: 50%;
+  transform: translateX(-50%);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  z-index: 10;
+  white-space: nowrap;
+}
+
+.comp-svg { display:block; width:100%; height:auto; }
+
+/* tooltip */
+.comp-tooltip {
+  position: absolute;
+  background: var(--ink);
+  color: var(--cream);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+  z-index: 20;
+  white-space: nowrap;
+  max-width: 260px;
+  white-space: normal;
+  line-height: 1.5;
+}
+
+.comp-tooltip.show { opacity: 1; }
+
+.comp-legend {
+  display: flex;
+  gap: 2rem;
+  padding: 1.2rem 2rem;
+  border-top: 1px solid var(--rule);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.leg-line {
+  width: 28px;
+  height: 2px;
+  background: var(--muted);
+}
+.leg-line.dashed {
+  background: none;
+  border-top: 2px dashed var(--muted);
+}
+.leg-swatch {
+  width: 14px; height: 14px;
+  border-radius: 3px;
+}
+
+/* ════════════════════════════════
+   § 04 — DIAGRAMA DE DESPLIEGUE
+   Diseño: NO es un diagrama UML estándar.
+   Es una vista "isométrica editorial" — tres tarjetas de
+   infraestructura AWS apiladas como capas, con especificaciones
+   técnicas visibles. La idea visual es: "mapa de territorio"
+   de la infraestructura. Cada nodo AWS tiene su propio color
+   de la paleta. Las specs (vCPU, RAM, almacenamiento) se muestran
+   como metadata en fuente monospace debajo de cada nodo.
+   Las conexiones entre nodos son líneas con etiqueta de protocolo.
+════════════════════════════════ */
+#despliegue {
+  background: linear-gradient(160deg, #e8f0f8 0%, #f0e8f8 100%);
+}
+
+.deploy-grid {
+  display: grid;
+  grid-template-columns: auto 1fr 1fr;
+  grid-template-rows: auto auto auto;
+  gap: 0;
+  position: relative;
+  min-height: 500px;
+}
+
+/* Columnas de zona */
+.deploy-zone-label {
+  writing-mode: vertical-lr;
+  transform: rotate(180deg);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  grid-row: 1 / 4;
+}
+
+.deploy-node {
+  margin: 1rem;
+  background: var(--glass);
+  border: 1px solid rgba(255,255,255,0.85);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 1.8rem 2rem;
+  cursor: pointer;
+  transition: transform 0.25s, box-shadow 0.25s;
+  position: relative;
+  overflow: hidden;
+}
+
+.deploy-node:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.08);
+}
+
+.deploy-node::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  border-radius: 16px 16px 0 0;
+}
+
+.node-alb::before   { background: linear-gradient(90deg, var(--lav), var(--sky)); }
+.node-ec2::before   { background: linear-gradient(90deg, var(--peach), var(--rose)); }
+.node-redis::before { background: linear-gradient(90deg, var(--rose), var(--lav)); }
+.node-rds::before   { background: linear-gradient(90deg, var(--sky), var(--mint)); }
+
+.deploy-node-badge {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+
+.deploy-node-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  line-height: 1.1;
+}
+
+.deploy-specs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.spec-row {
+  display: flex;
+  gap: 0.8rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.64rem;
+  align-items: baseline;
+}
+
+.spec-k {
+  color: var(--muted);
+  min-width: 80px;
+  letter-spacing: 0.05em;
+}
+
+.spec-v {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* connector arrows entre nodos */
+.deploy-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  text-transform: uppercase;
+  gap: 0.4rem;
+  padding: 0 1rem;
+  flex-direction: column;
+}
+
+.arrow-line {
+  width: 1px;
+  flex-grow: 1;
+  background: var(--rule);
+  min-height: 30px;
+}
+
+.arrow-head { font-size: 0.9rem; color: var(--ink); opacity: 0.3; }
+
+/* user node */
+.user-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  gap: 0.5rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.user-icon {
+  width: 44px; height: 44px;
+  border: 1.5px solid rgba(26,26,26,0.25);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+  color: var(--ink);
+  opacity: 0.6;
+}
+
+/* ════════════════════════════════
+   § 05 — COSTOS
+════════════════════════════════ */
+#costos { background: var(--cream); }
+
+.cost-layout {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.cost-total-card {
+  background: var(--ink);
+  color: var(--cream);
+  border-radius: 20px;
+  padding: 3rem 2.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.cost-total-card::before {
+  content:'';
+  position:absolute;
+  width:300px; height:300px;
+  background: var(--lav);
+  border-radius:50%;
+  filter:blur(80px);
+  opacity:0.15;
+  top:-80px; right:-80px;
+}
+
+.ctc-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.5;
+  margin-bottom: 1rem;
+}
+
+.ctc-amount {
+  font-family: 'Playfair Display', serif;
+  font-size: 4rem;
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 0.3rem;
+}
+
+.ctc-period {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem;
+  opacity: 0.5;
+  letter-spacing: 0.1em;
+}
+
+.ctc-monthly {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255,255,255,0.15);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+}
+
+.cost-right { display: flex; flex-direction: column; gap: 1.5rem; }
+
+.cost-scenario {
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  transition: background 0.2s;
+  cursor: default;
+}
+.cost-scenario:hover { background: rgba(255,255,255,0.5); }
+
+.cs-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+}
+.cs-name { font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:700; margin-bottom:0.3rem; }
+.cs-formula { font-family:'IBM Plex Mono',monospace; font-size:0.67rem; color:var(--muted); }
+.cs-price { font-family:'Playfair Display',serif; font-size:2.4rem; font-weight:700; text-align:right; white-space:nowrap; }
+.cs-unit { font-family:'IBM Plex Mono',monospace; font-size:0.6rem; color:var(--muted); text-align:right; }
+
+.services-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.svc-card {
+  background: rgba(0,0,0,0.03);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 1.2rem 1.5rem;
+}
+.svc-name { font-size:0.72rem; font-weight:500; margin-bottom:0.5rem; }
+.svc-cost { font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:700; }
+.svc-mo   { font-family:'IBM Plex Mono',monospace; font-size:0.58rem; color:var(--muted); }
+
+/* ════════════════════════════════
+   § 06 — HIPÓTESIS
+════════════════════════════════ */
+#hipotesis {
+  background: linear-gradient(150deg, #f8f0e8 0%, #ede8f8 100%);
+}
+
+.hyp-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.hyp-statement {
+  position: relative;
+}
+
+.hyp-quote-mark {
+  font-family: 'Playfair Display', serif;
+  font-size: 8rem;
+  font-weight: 900;
+  color: var(--rule);
+  line-height: 0.6;
+  margin-bottom: -1rem;
+  user-select: none;
+}
+
+.hyp-if {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.6rem;
+  display: block;
+}
+
+.hyp-body {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.hyp-body strong {
+  font-weight: 700;
+}
+
+.hyp-divider {
+  border: none;
+  border-top: 1px solid var(--rule);
+  margin: 2rem 0;
+}
+
+.hyp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.hyp-table tr { border-top: 1px solid var(--rule); }
+.hyp-table tr:last-child { border-bottom: 1px solid var(--rule); }
+.hyp-table tr:hover td { background: rgba(255,255,255,0.4); }
+
+.hyp-table td {
+  padding: 0.9rem 0.8rem;
+  vertical-align: top;
+  line-height: 1.55;
+}
+
+.hyp-table td:first-child {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  width: 100px;
+  padding-top: 1rem;
+}
+
+/* ════════════════════════════════
+   § 07 — EXPERIMENTO
+════════════════════════════════ */
+#experimento { background: var(--cream); }
+
+.exp-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 4rem;
+}
+
+.exp-col-title {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+
+.var-list { display:flex; flex-direction:column; gap:0; }
+.var-item {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 1rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--rule);
+  align-items: baseline;
+}
+.var-k {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.var-v {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+/* ── CHART AREA ── */
+.chart-wrap {
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.58) 0%, rgba(255,255,255,0.36) 100%),
+    radial-gradient(circle at top right, rgba(184,168,212,0.18), transparent 36%);
+  box-shadow: 0 18px 48px rgba(26,26,26,0.05);
+}
+
+.chart-header {
+  padding: 2rem 2rem 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.chart-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.chart-sub {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--muted);
+  font-style: italic;
+  margin-top: 0.45rem;
+}
+
+.chart-note {
+  margin-top: 0.85rem;
+  max-width: 58rem;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: rgba(26,26,26,0.74);
+}
+
+.chart-tabs {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.chart-tab {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  cursor: pointer;
+  background: rgba(255,255,255,0.35);
+  color: var(--muted);
+  transition: all 0.2s;
+}
+.chart-tab.active, .chart-tab:hover {
+  background: var(--ink);
+  color: var(--cream);
+  border-color: var(--ink);
+}
+
+.chart-meta {
+  padding: 1.1rem 2rem 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.chart-meta-item {
+  border: 1px solid rgba(26,26,26,0.08);
+  border-radius: 14px;
+  padding: 0.9rem 1rem;
+  background: rgba(255,255,255,0.44);
+}
+
+.chart-meta-label {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.54rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.35rem;
+}
+
+.chart-meta-value {
+  display: block;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.chart-canvas-wrap {
+  padding: 1.2rem 2rem 0;
+  position: relative;
+}
+
+canvas#expChart,
+canvas#scaleChart {
+  width: 100% !important;
+  display: block;
+}
+
+.chart-footer {
+  padding: 1rem 2rem 1.5rem;
+  display: flex;
+  gap: 1rem 1.5rem;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  border-top: 1px solid var(--rule);
+  margin-top: 1rem;
+}
+
+.chart-legend {
+  display: flex;
+  gap: 1rem 1.35rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.leg-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.leg-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.leg-dash {
+  width: 20px;
+  height: 0;
+  border-top: 2px dashed;
+  flex-shrink: 0;
+}
+
+.chart-footer-right {
+  margin-left: auto;
+  max-width: 32rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6rem;
+  line-height: 1.7;
+  color: var(--muted);
+  text-align: right;
+}
+
+
+/* ── SCALABILITY DESIGN ── */
+#escalabilidad { background: var(--cream); }
+
+.scale-intro {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 2rem;
+  align-items: start;
+  margin-bottom: 2rem;
+}
+
+.scale-callout {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 24px;
+  padding: 2.25rem 2.2rem;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.74) 0%, rgba(255,255,255,0.48) 100%),
+    radial-gradient(circle at top right, rgba(184,168,212,0.22), transparent 38%),
+    radial-gradient(circle at bottom left, rgba(205,224,232,0.22), transparent 34%);
+  box-shadow: 0 18px 52px rgba(26,26,26,0.04);
+}
+
+.scale-callout::after {
+  content: '';
+  position: absolute;
+  right: -70px;
+  bottom: -70px;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: rgba(232,136,136,0.10);
+  filter: blur(24px);
+}
+
+.scale-eyebrow,
+.scale-panel-eyebrow,
+.scale-mini-label,
+.stage-load,
+.accept-k {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.scale-head {
+  margin-top: 0.7rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 2.15rem;
+  line-height: 0.98;
+  font-weight: 700;
+  max-width: 18ch;
+}
+
+.scale-body {
+  margin-top: 1rem;
+  font-size: 0.96rem;
+  line-height: 1.75;
+  max-width: 62ch;
+}
+
+.scale-note {
+  margin-top: 1.1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(26,26,26,0.08);
+  font-size: 0.78rem;
+  line-height: 1.7;
+  color: rgba(26,26,26,0.72);
+}
+
+.scale-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 1.5rem;
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--rule);
+}
+
+.scale-kpi {
+  background: rgba(255,255,255,0.62);
+  padding: 1.2rem 1rem 1rem;
+  min-height: 116px;
+}
+
+.scale-kpi-num {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  line-height: 1;
+  margin-bottom: 0.45rem;
+}
+
+.scale-kpi-label {
+  display: block;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.scale-side-stack,
+.scale-right-stack {
+  display: grid;
+  gap: 1rem;
+}
+
+.scale-mini-card,
+.scale-right-panel,
+.scale-ramp {
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  background: rgba(255,255,255,0.52);
+  padding: 1.4rem 1.45rem;
+}
+
+.scale-mini-title,
+.scale-panel-title {
+  margin-top: 0.45rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  line-height: 1.08;
+  font-weight: 700;
+}
+
+.scale-mini-body {
+  margin-top: 0.75rem;
+  font-size: 0.82rem;
+  line-height: 1.65;
+  color: rgba(26,26,26,0.78);
+}
+
+.scale-plan-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.scale-stage-list {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1px;
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--rule);
+  margin-top: 1rem;
+}
+
+.scale-stage {
+  background: rgba(255,255,255,0.62);
+  padding: 1rem 0.95rem 1.15rem;
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+}
+
+.stage-users {
+  margin-top: 0.6rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.65rem;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.stage-users span {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 0.35rem;
+}
+
+.stage-cap {
+  margin-top: 1rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.stage-note {
+  margin-top: auto;
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.scale-accept-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-top: 1rem;
+}
+
+.scale-accept {
+  border: 1px solid rgba(26,26,26,0.08);
+  border-radius: 16px;
+  background: rgba(255,255,255,0.62);
+  padding: 1rem 1rem 1.05rem;
+}
+
+.accept-v {
+  display: block;
+  margin-top: 0.45rem;
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.scale-tactics-grid {
+  display: grid;
+  gap: 1px;
+  margin-top: 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--rule);
+}
+
+.scale-tactic {
+  display: grid;
+  grid-template-columns: 148px 1fr;
+  gap: 1rem;
+  background: rgba(255,255,255,0.62);
+  padding: 1rem 1rem;
+  align-items: start;
+}
+
+.scale-tactic-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.scale-tactic-copy {
+  font-size: 0.8rem;
+  line-height: 1.65;
+}
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid var(--rule);
+  padding: 2rem 4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ── REVEAL ANIMATION ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.reveal.in { opacity:1; transform:translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 860px) {
+  section, .masthead, nav, footer { padding-left: 1.5rem; padding-right: 1.5rem; }
+  #hero { padding: 3rem 1.5rem 2rem; grid-template-columns: 1fr; }
+  .asr-duo, .cost-layout, .hyp-layout, .exp-layout, .scale-intro, .scale-plan-grid,
+  .deploy-grid, .tactics-table td.td-desc, .chart-meta, .scale-accept-grid { grid-template-columns: 1fr; }
+  .scale-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .scale-stage-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .scale-tactic { grid-template-columns: 1fr; }
+  .tactics-table { display:block; overflow-x:auto; }
+  .services-strip { grid-template-columns: 1fr; }
+  .chart-header, .chart-footer { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .chart-canvas-wrap { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .chart-footer-right { margin-left: 0; max-width: 100%; text-align: left; }
+}
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<div class="masthead">
+  <span class="masthead-logo">BITE.co</span>
+  <span>Sprint 2 · Grupo 6 · March 13, 2026</span>
+  <span>Arquitectura de Software</span>
+</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#hero"        class="active">Inicio</a>
+  <a href="#asrs">       ASRs</a>
+  <a href="#tacticas">   Tácticas</a>
+  <a href="#componentes">Componentes</a>
+  <a href="#despliegue"> Despliegue</a>
+  <a href="#costos">     Costos</a>
+  <a href="#hipotesis">  Hipótesis</a>
+  <a href="#experimento">Experimento</a>
+  <a href="#escalabilidad">Escalabilidad</a>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section id="hero">
+  <div class="hero-blobs">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+  </div>
+
+  <div class="hero-text">
+    <p class="hero-eyebrow">Equipo Electrochampeta · Sprint 2</p>
+    <h1 class="hero-h1">
+      Latencia<br>
+      <i>&amp;</i><br>
+      Escala&shy;bilidad
+    </h1>
+  </div>
+
+  <div class="hero-deck">
+    <div class="hero-stat">
+      <span class="hero-stat-num">≤200<span style="font-size:1.4rem;font-weight:400">ms</span></span>
+      <span class="hero-stat-label">Meta latencia P95</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">12K</span>
+      <span class="hero-stat-label">Usuarios concurrentes</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">3</span>
+      <span class="hero-stat-label">Capas arquitecturales</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">5</span>
+      <span class="hero-stat-label">Tácticas implementadas</span>
+    </div>
+    <div class="hero-members">
+      Alejandro Cruz Acevedo<br>
+      Carla Fernanda González Mina<br>
+      Gabriela González Gómez<br>
+      Felipe Rojas Diaz<br>
+      Felipe Gutierrez Apraez
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ § 01 ASRs ══════════ -->
+<section id="asrs">
+  <div class="section-header reveal">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Architecturally<br><i>Significant Requirements</i></h2>
+  </div>
+
+  <div class="asr-duo reveal">
+    <div class="asr-panel">
+      <div class="asr-panel-bg"></div>
+      <p class="asr-type">ASR — Latencia</p>
+      <h3 class="asr-name">Dashboard<br>fluido</h3>
+      <div class="asr-rows">
+        <div class="asr-row">
+          <span class="asr-key">Fuente</span>
+          <span class="asr-val">Miembro del equipo técnico</span>
+        </div>
+        <div class="asr-row">
+          <span class="asr-key">Estímulo</span>
+          <span class="asr-val">Navegar entre proyectos y reportes en el dashboard</span>
+        </div>
+        <div class="asr-row">
+          <span class="asr-key">Ambiente</span>
+          <span class="asr-val">Sobrecargado — <strong>12,000 usuarios</strong> concurrentes</span>
+        </div>
+        <div class="asr-row">
+          <span class="asr-key">Respuesta</span>
+          <span class="asr-val">Actualización del reporte ocurre de forma fluida</span>
+        </div>
+        <div class="asr-row">
+          <span class="asr-key">Medida</span>
+          <span class="asr-val"><span class="pill">≤ 200 ms</span> desde request hasta carga en dashboard</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="asr-panel">
+      <div class="asr-panel-bg"></div>
+      <p class="asr-type">ASR — Escalabilidad</p>
+      <h3 class="asr-name">Procesamiento<br>paralelo</h3>
+      <div class="asr-rows">
+        <div class="asr-row">
+          <span class="asr-key">Usuario</span>
+          <span class="asr-val">Miembro del equipo técnico del cliente</span>
+        </div>
+        <div class="asr-row">
+          <span class="asr-key">Estímulo</span>
+          <span class="asr-val">Al final de mes se generan eventos masivos de análisis de consumo</span>
+        </div>
+        <div class="asr-row">
+          <span class="asr-key">Ambiente</span>
+          <span class="asr-val">Sobrecargado — <strong>12,000 usuarios</strong> concurrentes</span>
+        </div>
+        <div class="asr-row">
+          <span class="asr-key">Respuesta</span>
+          <span class="asr-val">Procesamiento paralelo sin bloqueo entre servicios</span>
+        </div>
+        <div class="asr-row">
+          <span class="asr-key">Medida</span>
+          <span class="asr-val">Aggregate Report JMeter: throughput <span class="pill">≥85% baseline</span>, P95 <span class="pill">≤5,000ms</span>, Error% <span class="pill">≤2%</span> — Thread Group 12K, Gaussian 4s±2s</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ § 02 TÁCTICAS ══════════ -->
+<section id="tacticas">
+  <div class="section-header reveal">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Tácticas<br><i>implementadas</i></h2>
+  </div>
+
+  <table class="tactics-table reveal">
+    <tbody>
+      <tr>
+        <td class="td-num">01</td>
+        <td class="td-name">Estilo 3 Niveles</td>
+        <td class="td-desc">Separación estricta en Presentación, Aplicación–Negocio y Datos. Permite escalar cada capa de forma independiente sin afectar las otras, y facilita el reemplazo de tecnologías en cada nivel.</td>
+        <td class="td-tag"><span class="tactic-tag">Estructural</span></td>
+      </tr>
+      <tr>
+        <td class="td-num">02</td>
+        <td class="td-name">Caché Distribuido</td>
+        <td class="td-desc">Amazon ElastiCache (Redis OSS) en instancia cache.t3.medium (8.38 GB RAM) sirve los datos de reportes sin consultar RDS. Reduce la latencia de lectura de ~150ms a ~5ms para reportes cacheados.</td>
+        <td class="td-tag"><span class="tactic-tag">Gestión de Recursos</span></td>
+      </tr>
+      <tr>
+        <td class="td-num">03</td>
+        <td class="td-name">Procesamiento Asincrónico</td>
+        <td class="td-desc">Message Broker desacopla la escritura de la lectura. Los Workers calculadores operan en background sin bloquear el path de lectura sincrónica, permitiendo absorber picos de fin de mes sin degradar el dashboard.</td>
+        <td class="td-tag"><span class="tactic-tag">Gestión de Tareas</span></td>
+      </tr>
+      <tr>
+        <td class="td-num">04</td>
+        <td class="td-name">API Gateway + Load Balancer</td>
+        <td class="td-desc">ALB con algoritmo Least Outstanding Requests distribuye el tráfico a un ASG de instancias c5.xlarge (2–8 instancias según carga). 4 vCPU, 8 GB RAM, 10 Gbps de red por instancia.</td>
+        <td class="td-tag"><span class="tactic-tag">Control de Peticiones</span></td>
+      </tr>
+      <tr>
+        <td class="td-num">05</td>
+        <td class="td-name">Segregación Sincrónica / Asincrónica</td>
+        <td class="td-desc">Las lecturas de reportes van directo al caché → RDS (path síncrono, latencia medible). Las escrituras de análisis masivo fluyen por el Message Broker (path asíncrono), evitando contención en la base de datos.</td>
+        <td class="td-tag"><span class="tactic-tag">Segregación de Caminos</span></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ══════════ § 03 DIAGRAMA COMPONENTES ══════════ -->
+<section id="componentes">
+  <div class="section-header reveal">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Diagrama de<br><i>Componentes</i></h2>
+  </div>
+
+  <div class="comp-diagram-wrap reveal" style="position:relative;">
+    <span class="comp-diagram-title">SPRINT 2 — ARQUITECTURA DE COMPONENTES</span>
+    <div id="compTooltip" class="comp-tooltip"></div>
+
+    <!--
+      DECISIONES DE DISEÑO DEL DIAGRAMA:
+      · Tres bandas horizontales con colores exactos de la paleta de la presentación:
+        Presentación → lila/lavanda · Negocio → dos sub-zonas: sync (azul claro) y async (rosa) · Datos → verde menta
+      · Los nodos de servicio son rectángulos de esquinas redondeadas con fondo blanco semitransparente
+        y borde fino. El tamaño es uniforme para no jerarquizar visualmente.
+      · Las conexiones síncronas son líneas sólidas finas #1A1A1A con opacidad 0.3.
+        Las asíncronas son líneas punteadas de la misma familia.
+      · Los estereotipos UML (<<lectura sincrónica>>, <<procesamiento asincrónico>>) aparecen
+        en fuente monospace pequeña sobre las líneas divisorias internas.
+      · Las etiquetas de capa están en el margen izquierdo en vertical, como si fuera
+        una tabla de contenidos lateral de un libro técnico.
+    -->
+    <svg class="comp-svg" viewBox="0 0 1000 620" xmlns="http://www.w3.org/2000/svg"
+         style="font-family:'IBM Plex Mono',monospace;">
+
+      <!-- ── CAPAS DE FONDO ── -->
+      <!-- Presentación -->
+      <rect x="0" y="0" width="1000" height="110" fill="#C8B8E0" fill-opacity="0.18" rx="0"/>
+      <text x="18" y="58" font-size="9" fill="#8A8A8A" letter-spacing="3" text-anchor="middle"
+            transform="rotate(-90,18,58)" dy="0">PRESENTACIÓN</text>
+
+      <!-- Negocio total -->
+      <rect x="0" y="110" width="1000" height="320" fill="#B8A8D4" fill-opacity="0.12"/>
+      <text x="18" y="270" font-size="9" fill="#8A8A8A" letter-spacing="3" text-anchor="middle"
+            transform="rotate(-90,18,270)">APLICACIÓN — NEGOCIO</text>
+
+      <!-- Sub-zona lectura sincrónica -->
+      <rect x="32" y="185" width="330" height="230" fill="#A8C4E0" fill-opacity="0.22" rx="10"/>
+      <text x="42" y="202" font-size="7.5" fill="#6A8AAA" letter-spacing="2">«lectura sincrónica»</text>
+
+      <!-- Sub-zona procesamiento asincrónico -->
+      <rect x="380" y="185" width="590" height="230" fill="#E8B4BC" fill-opacity="0.2" rx="10"/>
+      <text x="390" y="202" font-size="7.5" fill="#AA6A7A" letter-spacing="2">«procesamiento asincrónico»</text>
+
+      <!-- Datos -->
+      <rect x="0" y="430" width="1000" height="190" fill="#B8D4C8" fill-opacity="0.22"/>
+      <text x="18" y="525" font-size="9" fill="#8A8A8A" letter-spacing="3" text-anchor="middle"
+            transform="rotate(-90,18,525)">DATOS</text>
+
+      <!-- ── LÍNEAS DIVISORAS ── -->
+      <line x1="32" y1="110" x2="1000" y2="110" stroke="#1A1A1A" stroke-opacity="0.1" stroke-width="1"/>
+      <line x1="32" y1="430" x2="1000" y2="430" stroke="#1A1A1A" stroke-opacity="0.1" stroke-width="1"/>
+
+      <!-- ═══════════ NODOS ═══════════ -->
+      <!-- Helper: nodo rectángulo con texto centrado, data-tip para tooltip -->
+
+      <!-- PRESENTACIÓN -->
+      <!-- API Gateway -->
+      <g class="comp-node" data-tip="Punto de entrada único. Autentica tokens y rutea al Load Balancer." transform="translate(430,28)">
+        <rect width="140" height="36" rx="6" fill="white" fill-opacity="0.85" stroke="#1A1A1A" stroke-opacity="0.15" stroke-width="1"/>
+        <text x="70" y="22" font-size="9.5" text-anchor="middle" fill="#1A1A1A" font-weight="500">API Gateway</text>
+        <text x="70" y="33" font-size="7" text-anchor="middle" fill="#8A8A8A">«control»</text>
+      </g>
+
+      <!-- Load Balancer -->
+      <g class="comp-node" data-tip="ALB — Least Outstanding Requests. Distribuye a ASG de 2-8 instancias c5.xlarge." transform="translate(430,70)">
+        <rect width="140" height="36" rx="6" fill="white" fill-opacity="0.85" stroke="#1A1A1A" stroke-opacity="0.15" stroke-width="1"/>
+        <text x="70" y="22" font-size="9.5" text-anchor="middle" fill="#1A1A1A" font-weight="500">Load Balancer</text>
+        <text x="70" y="33" font-size="7" text-anchor="middle" fill="#8A8A8A">Least Outstanding Req.</text>
+      </g>
+
+      <!-- ── CAPA NEGOCIO — cross-cutting ── -->
+      <!-- Gestión Usuarios -->
+      <g class="comp-node" data-tip="CRUD de usuarios y roles. Consulta Identity Provider para autenticación." transform="translate(42,120)">
+        <rect width="110" height="34" rx="6" fill="white" fill-opacity="0.85" stroke="#1A1A1A" stroke-opacity="0.15" stroke-width="1"/>
+        <text x="55" y="21" font-size="9" text-anchor="middle" fill="#1A1A1A" font-weight="500">Gestión Usuarios</text>
+      </g>
+
+      <!-- Gestión Estructura Org -->
+      <g class="comp-node" data-tip="Modela la jerarquía organizacional del cliente para agregar reportes por unidad." transform="translate(165,120)">
+        <rect width="120" height="34" rx="6" fill="white" fill-opacity="0.85" stroke="#1A1A1A" stroke-opacity="0.15" stroke-width="1"/>
+        <text x="60" y="15" font-size="8.5" text-anchor="middle" fill="#1A1A1A" font-weight="500">Gestión Estructura</text>
+        <text x="60" y="27" font-size="8.5" text-anchor="middle" fill="#1A1A1A" font-weight="500">Organizacional</text>
+      </g>
+
+      <!-- Servicio Autorización -->
+      <g class="comp-node" data-tip="Valida permisos RBAC para cada operación. Cachea permisos frecuentes." transform="translate(300,120)">
+        <rect width="120" height="34" rx="6" fill="white" fill-opacity="0.85" stroke="#1A1A1A" stroke-opacity="0.15" stroke-width="1"/>
+        <text x="60" y="15" font-size="8.5" text-anchor="middle" fill="#1A1A1A" font-weight="500">Servicio de</text>
+        <text x="60" y="27" font-size="8.5" text-anchor="middle" fill="#1A1A1A" font-weight="500">Autorización</text>
+      </g>
+
+      <!-- Identity Provider -->
+      <g class="comp-node" data-tip="Proveedor de identidad externo (OAuth2/SAML). Emite tokens JWT." transform="translate(530,120)">
+        <rect width="110" height="34" rx="6" fill="white" fill-opacity="0.85" stroke="#1A1A1A" stroke-opacity="0.15" stroke-width="1"/>
+        <text x="55" y="15" font-size="8.5" text-anchor="middle" fill="#1A1A1A" font-weight="500">Identity</text>
+        <text x="55" y="27" font-size="8.5" text-anchor="middle" fill="#1A1A1A" font-weight="500">Provider</text>
+      </g>
+
+      <!-- Monitor Seguridad -->
+      <g class="comp-node" data-tip="Detecta anomalías y patrones de acceso sospechosos. Alimenta el Servicio de Auditoría." transform="translate(660,120)">
+        <rect width="110" height="34" rx="6" fill="white" fill-opacity="0.85" stroke="#1A1A1A" stroke-opacity="0.15" stroke-width="1"/>
+        <text x="55" y="15" font-size="8.5" text-anchor="middle" fill="#1A1A1A" font-weight="500">Monitor de</text>
+        <text x="55" y="27" font-size="8.5" text-anchor="middle" fill="#1A1A1A" font-weight="500">Seguridad</text>
+      </g>
+
+      <!-- Servicio Auditoría -->
+      <g class="comp-node" data-tip="Registra todos los eventos relevantes con timestamp y actor. Base legal y trazabilidad." transform="translate(790,120)">
+        <rect width="110" height="34" rx="6" fill="white" fill-opacity="0.85" stroke="#1A1A1A" stroke-opacity="0.15" stroke-width="1"/>
+        <text x="55" y="15" font-size="8.5" text-anchor="middle" fill="#1A1A1A" font-weight="500">Servicio de</text>
+        <text x="55" y="27" font-size="8.5" text-anchor="middle" fill="#1A1A1A" font-weight="500">Auditoría</text>
+      </g>
+
+      <!-- ── SUB-ZONA SINCRÓNICA ── -->
+      <!-- Servicio Reportes -->
+      <g class="comp-node" data-tip="Orquesta la obtención de reportes. Consulta Redis primero; si hay miss, va a RDS." transform="translate(42,215)">
+        <rect width="110" height="34" rx="6" fill="white" fill-opacity="0.9" stroke="#5588AA" stroke-opacity="0.4" stroke-width="1.2"/>
+        <text x="55" y="15" font-size="8.5" text-anchor="middle" fill="#1A1A1A" font-weight="500">Servicio</text>
+        <text x="55" y="27" font-size="8.5" text-anchor="middle" fill="#1A1A1A" font-weight="500">Reportes</text>
+      </g>
+
+      <!-- MotorFinOps -->
+      <g class="comp-node" data-tip="Motor de cómputo financiero. Agrega datos de consumo de las APIs externas en reportes." transform="translate(170,260)">
+        <rect width="110" height="34" rx="6" fill="white" fill-opacity="0.9" stroke="#5588AA" stroke-opacity="0.4" stroke-width="1.2"/>
+        <text x="55" y="15" font-size="8.5" text-anchor="middle" fill="#1A1A1A" font-weight="500">Motor</text>
+        <text x="55" y="27" font-size="8.5" text-anchor="middle" fill="#1A1A1A" font-weight="500">FinOps</text>
+      </g>
+
+      <!-- Worker Calculadora -->
+      <g class="comp-node" data-tip="Worker asíncrono que calcula métricas de desperdicio. Recibe mensajes del Broker." transform="translate(170,310)">
+        <rect width="130" height="34" rx="6" fill="white" fill-opacity="0.9" stroke="#5588AA" stroke-opacity="0.4" stroke-width="1.2"/>
+        <text x="65" y="15" font-size="8" text-anchor="middle" fill="#1A1A1A" font-weight="500">Worker Calculadora</text>
+        <text x="65" y="27" font-size="8" text-anchor="middle" fill="#1A1A1A" font-weight="500">Desperdicio</text>
+      </g>
+
+      <!-- ── SUB-ZONA ASINCRÓNICA ── -->
+      <!-- Inventario Circuit -->
+      <g class="comp-node" data-tip="Circuit breaker para las llamadas a APIs externas de inventario. Evita cascada de fallos." transform="translate(395,215)">
+        <rect width="120" height="34" rx="6" fill="white" fill-opacity="0.9" stroke="#AA5568" stroke-opacity="0.4" stroke-width="1.2"/>
+        <text x="60" y="15" font-size="8.5" text-anchor="middle" fill="#1A1A1A" font-weight="500">Inventario</text>
+        <text x="60" y="27" font-size="8.5" text-anchor="middle" fill="#1A1A1A" font-weight="500">Circuit Breaker</text>
+      </g>
+
+      <!-- Servicio Análisis -->
+      <g class="comp-node" data-tip="Procesa los eventos masivos de fin de mes. Ejecuta análisis de consumo en background." transform="translate(620,215)">
+        <rect width="110" height="34" rx="6" fill="white" fill-opacity="0.9" stroke="#AA5568" stroke-opacity="0.4" stroke-width="1.2"/>
+        <text x="55" y="15" font-size="8.5" text-anchor="middle" fill="#1A1A1A" font-weight="500">Servicio</text>
+        <text x="55" y="27" font-size="8.5" text-anchor="middle" fill="#1A1A1A" font-weight="500">Análisis</text>
+      </g>
+
+      <!-- Message Broker -->
+      <g class="comp-node" data-tip="Bus de eventos central. Desacopla productores y consumidores. Garantiza at-least-once delivery." transform="translate(505,290)">
+        <rect width="120" height="34" rx="6" fill="white" fill-opacity="0.9" stroke="#AA5568" stroke-opacity="0.5" stroke-width="1.5"/>
+        <text x="60" y="15" font-size="8.5" text-anchor="middle" fill="#1A1A1A" font-weight="600">Message</text>
+        <text x="60" y="27" font-size="8.5" text-anchor="middle" fill="#1A1A1A" font-weight="600">Broker</text>
+      </g>
+
+      <!-- Servicio Notificaciones -->
+      <g class="comp-node" data-tip="Envía notificaciones push/email cuando el análisis finaliza o detecta anomalías." transform="translate(640,280)">
+        <rect width="120" height="34" rx="6" fill="white" fill-opacity="0.9" stroke="#AA5568" stroke-opacity="0.4" stroke-width="1.2"/>
+        <text x="60" y="15" font-size="8.5" text-anchor="middle" fill="#1A1A1A" font-weight="500">Servicio</text>
+        <text x="60" y="27" font-size="8.5" text-anchor="middle" fill="#1A1A1A" font-weight="500">Notificaciones</text>
+      </g>
+
+      <!-- Motor Reglas Desperdicio -->
+      <g class="comp-node" data-tip="Aplica reglas configurables para identificar patrones de desperdicio en el consumo cloud." transform="translate(790,280)">
+        <rect width="120" height="34" rx="6" fill="white" fill-opacity="0.9" stroke="#AA5568" stroke-opacity="0.4" stroke-width="1.2"/>
+        <text x="60" y="15" font-size="8" text-anchor="middle" fill="#1A1A1A" font-weight="500">Motor Reglas</text>
+        <text x="60" y="27" font-size="8" text-anchor="middle" fill="#1A1A1A" font-weight="500">Desperdicio</text>
+      </g>
+
+      <!-- ── CAPA DATOS ── -->
+      <!-- Data Warehouse -->
+      <g class="comp-node" data-tip="Almacén histórico de datos de consumo. Consultas analíticas de largo plazo." transform="translate(42,450)">
+        <rect width="110" height="34" rx="6" fill="white" fill-opacity="0.85" stroke="#1A1A1A" stroke-opacity="0.15" stroke-width="1"/>
+        <text x="55" y="15" font-size="8.5" text-anchor="middle" fill="#1A1A1A" font-weight="500">Data</text>
+        <text x="55" y="27" font-size="8.5" text-anchor="middle" fill="#1A1A1A" font-weight="500">Warehouse</text>
+      </g>
+
+      <!-- Distributed Cache -->
+      <g class="comp-node" data-tip="Redis cache.t3.medium. 8.38 GB RAM. Sirve reportes frecuentes. TTL configurable por tipo de reporte." transform="translate(168,450)">
+        <rect width="120" height="34" rx="6" fill="white" fill-opacity="0.9" stroke="#2288AA" stroke-opacity="0.5" stroke-width="1.5"/>
+        <text x="60" y="15" font-size="8.5" text-anchor="middle" fill="#1A1A1A" font-weight="600">Distributed</text>
+        <text x="60" y="27" font-size="8.5" text-anchor="middle" fill="#1A1A1A" font-weight="600">Cache (Redis)</text>
+      </g>
+
+      <!-- GCP Billing API -->
+      <g class="comp-node" data-tip="API externa de Google Cloud Platform. Entrega datos de facturación y consumo GCP." transform="translate(310,450)">
+        <rect width="110" height="34" rx="6" fill="white" fill-opacity="0.85" stroke="#1A1A1A" stroke-opacity="0.15" stroke-width="1"/>
+        <text x="55" y="15" font-size="8" text-anchor="middle" fill="#1A1A1A" font-weight="500">GCP Billing</text>
+        <text x="55" y="27" font-size="8" text-anchor="middle" fill="#1A1A1A" font-weight="500">API</text>
+      </g>
+
+      <!-- AWS Cost Explorer -->
+      <g class="comp-node" data-tip="API de AWS. Entrega datos de costo y uso de los servicios AWS del cliente." transform="translate(435,450)">
+        <rect width="125" height="34" rx="6" fill="white" fill-opacity="0.85" stroke="#1A1A1A" stroke-opacity="0.15" stroke-width="1"/>
+        <text x="62" y="15" font-size="8" text-anchor="middle" fill="#1A1A1A" font-weight="500">AWS Cost</text>
+        <text x="62" y="27" font-size="8" text-anchor="middle" fill="#1A1A1A" font-weight="500">Explorer API</text>
+      </g>
+
+      <!-- AWS Resource APIs -->
+      <g class="comp-node" data-tip="APIs de recursos AWS (EC2, S3, RDS, etc.). Alimentan el inventario de recursos." transform="translate(575,450)">
+        <rect width="120" height="34" rx="6" fill="white" fill-opacity="0.85" stroke="#1A1A1A" stroke-opacity="0.15" stroke-width="1"/>
+        <text x="60" y="15" font-size="8" text-anchor="middle" fill="#1A1A1A" font-weight="500">AWS Resource</text>
+        <text x="60" y="27" font-size="8" text-anchor="middle" fill="#1A1A1A" font-weight="500">APIs</text>
+      </g>
+
+      <!-- Recolector Inventarios -->
+      <g class="comp-node" data-tip="Recolecta el inventario de recursos cloud. Alimenta el Inventario Circuit Breaker." transform="translate(715,450)">
+        <rect width="130" height="34" rx="6" fill="white" fill-opacity="0.85" stroke="#1A1A1A" stroke-opacity="0.15" stroke-width="1"/>
+        <text x="65" y="15" font-size="8" text-anchor="middle" fill="#1A1A1A" font-weight="500">Recolector</text>
+        <text x="65" y="27" font-size="8" text-anchor="middle" fill="#1A1A1A" font-weight="500">Inventarios</text>
+      </g>
+
+      <!-- ═══════════ CONEXIONES ═══════════ -->
+      <!-- estilo: síncronas = línea sólida gris clara · asíncronas = punteada rosa -->
+      <defs>
+        <marker id="arr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L6,3 z" fill="#1A1A1A" fill-opacity="0.25"/>
+        </marker>
+        <marker id="arr-async" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L6,3 z" fill="#AA5568" fill-opacity="0.35"/>
+        </marker>
+      </defs>
+
+      <!-- API Gateway → Load Balancer -->
+      <line x1="500" y1="64" x2="500" y2="70" stroke="#1A1A1A" stroke-opacity="0.2" stroke-width="1.2" marker-end="url(#arr)"/>
+
+      <!-- Load Balancer → cap. negocio (punto de fan-out) -->
+      <line x1="500" y1="106" x2="500" y2="115" stroke="#1A1A1A" stroke-opacity="0.2" stroke-width="1.2"/>
+      <!-- fan horizontal -->
+      <line x1="97" y1="120" x2="500" y2="120" stroke="#1A1A1A" stroke-opacity="0.1" stroke-width="1"/>
+      <line x1="97" y1="115" x2="97" y2="120" stroke="#1A1A1A" stroke-opacity="0.15" stroke-width="1"/>
+      <line x1="225" y1="115" x2="225" y2="120" stroke="#1A1A1A" stroke-opacity="0.15" stroke-width="1"/>
+      <line x1="360" y1="115" x2="360" y2="120" stroke="#1A1A1A" stroke-opacity="0.15" stroke-width="1"/>
+
+      <!-- Servicio Autorización → Servicio Reportes (sync) -->
+      <line x1="360" y1="154" x2="360" y2="200" stroke="#1A1A1A" stroke-opacity="0.15" stroke-width="1" stroke-dasharray="4,3"/>
+      <line x1="97" y1="154" x2="97" y2="215" stroke="#1A1A1A" stroke-opacity="0.15" stroke-width="1"/>
+
+      <!-- Servicio Reportes → MotorFinOps -->
+      <line x1="152" y1="232" x2="170" y2="267" stroke="#5588AA" stroke-opacity="0.4" stroke-width="1.2" marker-end="url(#arr)"/>
+
+      <!-- MotorFinOps → Worker Calc -->
+      <line x1="225" y1="294" x2="225" y2="310" stroke="#1A1A1A" stroke-opacity="0.2" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+
+      <!-- Servicio Reportes → Distributed Cache -->
+      <line x1="97" y1="249" x2="97" y2="430" stroke="#2288AA" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="0"/>
+      <line x1="97" y1="430" x2="228" y2="450" stroke="#2288AA" stroke-opacity="0.35" stroke-width="1.5" marker-end="url(#arr)"/>
+
+      <!-- Inventario Circuit → Message Broker (async) -->
+      <line x1="515" y1="249" x2="545" y2="290" stroke="#AA5568" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="5,3" marker-end="url(#arr-async)"/>
+
+      <!-- Message Broker → Servicio Notificaciones (async) -->
+      <line x1="625" y1="307" x2="640" y2="287" stroke="#AA5568" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="5,3" marker-end="url(#arr-async)"/>
+
+      <!-- Message Broker → Motor Reglas (async) -->
+      <line x1="625" y1="310" x2="790" y2="299" stroke="#AA5568" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="5,3" marker-end="url(#arr-async)"/>
+
+      <!-- Servicio Análisis → Message Broker -->
+      <line x1="675" y1="249" x2="620" y2="295" stroke="#AA5568" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="5,3" marker-end="url(#arr-async)"/>
+
+      <!-- APIs externas → Recolector -->
+      <line x1="435" y1="467" x2="400" y2="467" stroke="#1A1A1A" stroke-opacity="0.15" stroke-width="1"/>
+      <line x1="576" y1="467" x2="715" y2="467" stroke="#1A1A1A" stroke-opacity="0.15" stroke-width="1"/>
+      <line x1="780" y1="467" x2="780" y2="430" stroke="#1A1A1A" stroke-opacity="0.15" stroke-width="1"/>
+
+      <!-- Data Warehouse → Data (fan down) -->
+      <line x1="310" y1="467" x2="97" y2="467" stroke="#1A1A1A" stroke-opacity="0.12" stroke-width="1"/>
+
+      <!-- Recolector → Inventario Circuit -->
+      <line x1="780" y1="450" x2="780" y2="395" stroke="#1A1A1A" stroke-opacity="0.15" stroke-width="1"/>
+      <line x1="780" y1="395" x2="515" y2="240" stroke="#1A1A1A" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="4,3"/>
+
+      <!-- MotorFinOps → GCP/AWS APIs (lectura datos) -->
+      <line x1="225" y1="294" x2="365" y2="450" stroke="#1A1A1A" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="4,3"/>
+
+      <!-- porta-conexión: cache → negocio read -->
+      <text x="72" y="360" font-size="7" fill="#2288AA" fill-opacity="0.7" transform="rotate(-90,72,360)">REDIS READ</text>
+
+    </svg>
+
+    <div class="comp-legend">
+      <div class="legend-item">
+        <div class="leg-line"></div>
+        <span>Conexión sincrónica</span>
+      </div>
+      <div class="legend-item">
+        <div class="leg-line dashed"></div>
+        <span>Conexión asincrónica / evento</span>
+      </div>
+      <div class="legend-item">
+        <div class="leg-swatch" style="background:#A8C4E050;border:1px solid #5588AA55;"></div>
+        <span>Zona lectura sincrónica</span>
+      </div>
+      <div class="legend-item">
+        <div class="leg-swatch" style="background:#E8B4BC40;border:1px solid #AA556855;"></div>
+        <span>Zona procesamiento asincrónico</span>
+      </div>
+      <div class="legend-item">
+        <div class="leg-swatch" style="background:#B8D4C840;border:1px solid #2288AA55;"></div>
+        <span>Capa de datos</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- DECISIONES DE DISEÑO explicadas -->
+  <div class="reveal" style="margin-top:2.5rem; display:grid; grid-template-columns:1fr 1fr 1fr; gap:1.5rem;">
+    <div style="border-left:3px solid var(--sky); padding-left:1.2rem;">
+      <p style="font-family:'IBM Plex Mono',monospace;font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem;">Decisión de color</p>
+      <p style="font-size:0.8rem;line-height:1.6;">Las sub-zonas usan <strong>azul pálido</strong> para el path sincrónico y <strong>rosa suave</strong> para el asincrónico — exactamente los colores de la paleta de la presentación. Facilita identificar de un vistazo qué rutas tienen latencia acotada.</p>
+    </div>
+    <div style="border-left:3px solid var(--rose); padding-left:1.2rem;">
+      <p style="font-family:'IBM Plex Mono',monospace;font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem;">Decisión de líneas</p>
+      <p style="font-size:0.8rem;line-height:1.6;">Líneas <strong>sólidas</strong> para flujo síncrono (medible con P95) y <strong>punteadas</strong> para asíncronas (entrega eventual). El grosor diferencia el Redis read (1.5px azul) del resto, haciendo visible la táctica de caché.</p>
+    </div>
+    <div style="border-left:3px solid var(--lav); padding-left:1.2rem;">
+      <p style="font-family:'IBM Plex Mono',monospace;font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem;">Decisión de tooltips</p>
+      <p style="font-size:0.8rem;line-height:1.6;">Cada nodo tiene un tooltip que explica <strong>su responsabilidad exacta</strong> y cómo se relaciona con las tácticas de escalabilidad. El diagrama es navegable, no solo decorativo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ § 04 DESPLIEGUE ══════════ -->
+<section id="despliegue">
+  <div class="section-header reveal">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Diagrama de<br><i>Despliegue</i></h2>
+  </div>
+
+  <!-- DECISIONES DE DISEÑO: vista "mapa de infraestructura" — no UML clásico.
+       Cada nodo AWS es una tarjeta con specs técnicas explícitas.
+       La disposición es: Usuario → ALB (izq) → Lógica (centro-top) → Cache y RDS (derecha).
+       Los colores de borde de cada tarjeta corresponden al servicio AWS:
+       ALB → lavanda/azul · EC2 → durazno/rosa · Redis → rosa/lavanda · RDS → azul/menta.
+       Las especificaciones de instancia (vCPU, RAM, almacenamiento) se muestran como metadata
+       en fuente monospace, igual que en la slide 8 original pero con más legibilidad.
+  -->
+  <div class="reveal" style="border:1px solid var(--rule); border-radius:20px; overflow:hidden; background:rgba(255,255,255,0.35);">
+
+    <!-- Header de la zona AWS -->
+    <div style="padding:1rem 2rem; border-bottom:1px solid var(--rule); font-family:'IBM Plex Mono',monospace; font-size:0.65rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--muted); display:flex; gap:1rem; align-items:center;">
+      <span style="background:var(--ink);color:var(--cream);padding:0.2rem 0.6rem;border-radius:4px;font-size:0.6rem;">AWS</span>
+      <span>us-east-1 · Ohio · Infraestructura del Laboratorio</span>
+    </div>
+
+    <div style="display:grid; grid-template-columns: 120px 1fr; min-height:480px;">
+
+      <!-- Usuario lateral -->
+      <div style="border-right:1px solid var(--rule); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0.8rem; padding:2rem 1rem;">
+        <div style="width:52px;height:52px;border:1.5px solid rgba(26,26,26,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;">🧑</div>
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:0.58rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);text-align:center;">Usuario<br/>HTTP</span>
+        <div style="width:1px;height:40px;background:var(--rule);"></div>
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:0.58rem;color:var(--muted);">→</span>
+      </div>
+
+      <!-- Grid de nodos -->
+      <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows: auto auto auto; gap:1px; background:var(--rule);">
+
+        <!-- ALB — ocupa col 1-2 row 1 -->
+        <div class="deploy-node node-alb" style="grid-column:1/-1;" data-info="alb">
+          <p class="deploy-node-badge">Load Balancing Application</p>
+          <h4 class="deploy-node-name">Load Balancer<br><span style="font-size:0.85rem;font-weight:400;color:var(--muted);">Application Load Balancer</span></h4>
+          <div class="deploy-specs">
+            <div class="spec-row"><span class="spec-k">Algoritmo</span><span class="spec-v">Least Outstanding Requests</span></div>
+            <div class="spec-row"><span class="spec-k">Protocolo</span><span class="spec-v">HTTP · HTTPS</span></div>
+            <div class="spec-row"><span class="spec-k">Target</span><span class="spec-v">ASG de instancias EC2 c5.xlarge</span></div>
+          </div>
+        </div>
+
+        <!-- EC2 / Capa Lógica -->
+        <div class="deploy-node node-ec2" data-info="ec2">
+          <p class="deploy-node-badge">Capa de Lógica — API &amp; Reportes</p>
+          <h4 class="deploy-node-name">Instancias EC2<br><span style="font-size:0.85rem;font-weight:400;color:var(--muted);">c5.xlarge · ASG</span></h4>
+          <div class="deploy-specs">
+            <div class="spec-row"><span class="spec-k">vCPU</span><span class="spec-v">4 (Optimizado para Cómputo)</span></div>
+            <div class="spec-row"><span class="spec-k">RAM</span><span class="spec-v">8 GiB</span></div>
+            <div class="spec-row"><span class="spec-k">Red</span><span class="spec-v">10 Gbps</span></div>
+            <div class="spec-row"><span class="spec-k">Almacenamiento</span><span class="spec-v">20 GB EBS gp3 — 3,000 IOPS</span></div>
+            <div class="spec-row"><span class="spec-k">Escala</span><span class="spec-v">2 fijas → 6–8 instancias en pico</span></div>
+          </div>
+          <div style="margin-top:1rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <span style="background:rgba(240,200,168,0.4);border:1px solid rgba(240,200,168,0.8);border-radius:6px;font-family:'IBM Plex Mono',monospace;font-size:0.6rem;padding:0.2rem 0.6rem;">Servicio Autorización</span>
+            <span style="background:rgba(240,200,168,0.4);border:1px solid rgba(240,200,168,0.8);border-radius:6px;font-family:'IBM Plex Mono',monospace;font-size:0.6rem;padding:0.2rem 0.6rem;">Servicio Reportes</span>
+            <span style="background:rgba(240,200,168,0.4);border:1px solid rgba(240,200,168,0.8);border-radius:6px;font-family:'IBM Plex Mono',monospace;font-size:0.6rem;padding:0.2rem 0.6rem;">Llamado-Retorno</span>
+            <span style="background:rgba(240,200,168,0.4);border:1px solid rgba(240,200,168,0.8);border-radius:6px;font-family:'IBM Plex Mono',monospace;font-size:0.6rem;padding:0.2rem 0.6rem;">API Gateway</span>
+          </div>
+        </div>
+
+        <!-- Redis -->
+        <div class="deploy-node node-redis" data-info="redis">
+          <p class="deploy-node-badge">Capa de Caché</p>
+          <h4 class="deploy-node-name">ElastiCache Redis<br><span style="font-size:0.85rem;font-weight:400;color:var(--muted);">cache.t3.medium</span></h4>
+          <div class="deploy-specs">
+            <div class="spec-row"><span class="spec-k">vCPU</span><span class="spec-v">2</span></div>
+            <div class="spec-row"><span class="spec-k">RAM</span><span class="spec-v">8.38 GiB</span></div>
+            <div class="spec-row"><span class="spec-k">Red</span><span class="spec-v">Low to Moderate</span></div>
+            <div class="spec-row"><span class="spec-k">Engine</span><span class="spec-v">Redis OSS · nodos: 0 replicas</span></div>
+            <div class="spec-row"><span class="spec-k">Conexión</span><span class="spec-v">REDIS (puerto 6379)</span></div>
+          </div>
+        </div>
+
+        <!-- RDS -->
+        <div class="deploy-node node-rds" style="grid-column:1/-1;" data-info="rds">
+          <p class="deploy-node-badge">Capa de Datos — RDS</p>
+          <h4 class="deploy-node-name">Amazon RDS PostgreSQL<br><span style="font-size:0.85rem;font-weight:400;color:var(--muted);">db.t3.small</span></h4>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;">
+            <div class="deploy-specs">
+              <div class="spec-row"><span class="spec-k">vCPU</span><span class="spec-v">2</span></div>
+              <div class="spec-row"><span class="spec-k">RAM</span><span class="spec-v">2 GiB</span></div>
+              <div class="spec-row"><span class="spec-k">Almacenamiento</span><span class="spec-v">100 GB — General Purpose SSD</span></div>
+              <div class="spec-row"><span class="spec-k">Puerto</span><span class="spec-v">5432 (conexión de respaldo)</span></div>
+            </div>
+            <div class="deploy-specs">
+              <div class="spec-row"><span class="spec-k">Repositorio</span><span class="spec-v">Repositorio de Reportes</span></div>
+              <div class="spec-row"><span class="spec-k">Gestión</span><span class="spec-v">Gestión de Usuarios</span></div>
+              <div class="spec-row"><span class="spec-k">Nota</span><span class="spec-v">Solo se accede si hay cache miss en Redis</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /grid nodos -->
+    </div><!-- /grid outer -->
+  </div>
+
+  <!-- DECISIONES DE DISEÑO del diagrama de despliegue -->
+  <div class="reveal" style="margin-top:2.5rem; display:grid; grid-template-columns:1fr 1fr 1fr; gap:1.5rem;">
+    <div style="border-left:3px solid var(--peach); padding-left:1.2rem;">
+      <p style="font-family:'IBM Plex Mono',monospace;font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem;">Decisión de specs visibles</p>
+      <p style="font-size:0.8rem;line-height:1.6;">Cada nodo AWS muestra sus especificaciones técnicas exactas (vCPU, RAM, red) en lugar de solo el nombre del servicio. Esto conecta directamente el diagrama con las decisiones de costo y capacidad del experimento.</p>
+    </div>
+    <div style="border-left:3px solid var(--mint); padding-left:1.2rem;">
+      <p style="font-family:'IBM Plex Mono',monospace;font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem;">Decisión de jerarquía visual</p>
+      <p style="font-size:0.8rem;line-height:1.6;">El ALB y RDS ocupan el ancho completo porque son los nodos de entrada y persistencia. Las instancias EC2 y Redis quedan en columnas paralelas para visualizar que son capas independientes que pueden escalar por separado.</p>
+    </div>
+    <div style="border-left:3px solid var(--rose); padding-left:1.2rem;">
+      <p style="font-family:'IBM Plex Mono',monospace;font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem;">Decisión de color por servicio</p>
+      <p style="font-size:0.8rem;line-height:1.6;">Cada nodo tiene una barra de color en la parte superior que corresponde a su función: <strong>lavanda/azul</strong> para balanceo, <strong>durazno/rosa</strong> para cómputo, <strong>rosa/lavanda</strong> para caché, <strong>azul/menta</strong> para persistencia.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ § 05 COSTOS ══════════ -->
+<section id="costos">
+  <div class="section-header reveal">
+    <span class="section-num">05</span>
+    <h2 class="section-title">Estimación<br><i>de costos AWS</i></h2>
+  </div>
+
+  <div class="cost-layout reveal">
+    <div>
+      <div class="cost-total-card">
+        <p class="ctc-label">Total 12 meses</p>
+        <p class="ctc-amount">$4,923</p>
+        <p class="ctc-period">USD · 12 meses con 2 EC2 base activas</p>
+        <div class="ctc-monthly">$410.26 USD / mes (estado base)</div>
+      </div>
+
+      <div class="services-strip" style="margin-top:1.5rem;">
+        <div class="svc-card">
+          <p class="svc-name">Amazon EC2</p>
+          <p class="svc-cost">$245.28</p>
+          <p class="svc-mo">USD/mes</p>
+        </div>
+        <div class="svc-card">
+          <p class="svc-name">ElastiCache</p>
+          <p class="svc-cost">$49.64</p>
+          <p class="svc-mo">USD/mes</p>
+        </div>
+        <div class="svc-card">
+          <p class="svc-name">RDS PostgreSQL</p>
+          <p class="svc-cost">$115.34</p>
+          <p class="svc-mo">USD/mes</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cost-right">
+      <div class="cost-scenario">
+        <div>
+          <p class="cs-label">2 EC2 · RDS · Redis</p>
+          <p class="cs-name">Estado Normal</p>
+          <p class="cs-formula">($0.168 × 2) + $0.158 + $0.068</p>
+        </div>
+        <div>
+          <p class="cs-price">$0.562</p>
+          <p class="cs-unit">USD / HORA</p>
+        </div>
+      </div>
+
+      <div class="cost-scenario">
+        <div>
+          <p class="cs-label">8 EC2 · RDS · Redis</p>
+          <p class="cs-name">Ambiente Sobre-Cargado</p>
+          <p class="cs-formula">($0.168 × 8) + $0.158 + $0.068</p>
+        </div>
+        <div>
+          <p class="cs-price">$1.570</p>
+          <p class="cs-unit">USD / HORA</p>
+        </div>
+      </div>
+
+      <div style="background:rgba(0,0,0,0.03);border:1px solid var(--rule);border-radius:14px;padding:1.5rem 2rem;">
+        <p style="font-family:'IBM Plex Mono',monospace;font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:0.6rem;">¿Cuánto será invertido en el Lab?</p>
+        <p style="font-size:0.85rem;line-height:1.65;font-family:'IBM Plex Mono',monospace;color:var(--muted);">Depende de cuánto tiempo se mantenga el ambiente estresado con las 8 instancias para los 12,000 usuarios. Cada hora de prueba a plena carga cuesta <strong style="color:var(--ink);">$1.570 USD</strong>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ § 06 HIPÓTESIS ══════════ -->
+<section id="hipotesis">
+  <div class="section-header reveal">
+    <span class="section-num">06</span>
+    <h2 class="section-title">Hipótesis del<br><i>Experimento</i></h2>
+  </div>
+
+  <div class="hyp-layout">
+    <div class="hyp-statement reveal">
+      <span class="hyp-quote-mark">"</span>
+
+      <span class="hyp-if">Si…</span>
+      <p class="hyp-body">
+        se implementa una táctica de <strong>Caché Distribuido</strong> utilizando Amazon ElastiCache (Redis) para servir los datos de los reportes y se escala horizontalmente la capa de aplicación con un clúster de instancias <strong>c5.xlarge</strong>,
+      </p>
+
+      <hr class="hyp-divider">
+
+      <span class="hyp-if">Entonces…</span>
+      <p class="hyp-body">
+        el tiempo de respuesta (latencia end-to-end) para la carga de reportes en el dashboard se mantendrá de forma consistente por debajo de los <strong>200 ms</strong> en el percentil <strong>P95</strong>, incluso bajo el estrés de <strong>12,000 usuarios concurrentes</strong>.
+      </p>
+    </div>
+
+    <div class="reveal" style="transition-delay:0.15s;">
+      <p style="font-family:'IBM Plex Mono',monospace;font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem;">Tabla de escenario</p>
+      <table class="hyp-table">
+        <tr>
+          <td>Estímulo</td>
+          <td>Usuario navega entre proyectos y reportes en el dashboard</td>
+        </tr>
+        <tr>
+          <td>Fuente</td>
+          <td>12,000 usuarios concurrentes</td>
+        </tr>
+        <tr>
+          <td>Entorno</td>
+          <td>Producción / ambiente sobrecargado</td>
+        </tr>
+        <tr>
+          <td>Artefacto</td>
+          <td>Sistema completo — ALB + Lógica + RDS + Redis + APIs externas</td>
+        </tr>
+        <tr>
+          <td>Respuesta</td>
+          <td>Reporte actualizado visible en pantalla</td>
+        </tr>
+        <tr>
+          <td>Medida</td>
+          <td>Tiempo desde request HTTP hasta render completo <strong>≤ 200 ms</strong></td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ § 07 EXPERIMENTO ══════════ -->
+<section id="experimento">
+  <div class="section-header reveal">
+    <span class="section-num">07</span>
+    <h2 class="section-title">Diseño del<br><i>Experimento</i></h2>
+  </div>
+
+  <div class="exp-layout reveal">
+    <div>
+      <p class="exp-col-title">Variables Controladas</p>
+      <div class="var-list">
+        <div class="var-item">
+          <span class="var-k">Instancia RDS</span>
+          <span class="var-v">db.t3.small · fijo</span>
+        </div>
+        <div class="var-item">
+          <span class="var-k">Región AWS</span>
+          <span class="var-v">us-east-1</span>
+        </div>
+        <div class="var-item">
+          <span class="var-k">Think time</span>
+          <span class="var-v">2–8 s por usuario</span>
+        </div>
+        <div class="var-item">
+          <span class="var-k">Payload</span>
+          <span class="var-v">~18 KB JSON promedio</span>
+        </div>
+        <div class="var-item">
+          <span class="var-k">Herramienta</span>
+          <span class="var-v">Apache JMeter · plan de prueba dashboard</span>
+        </div>
+        <div class="var-item">
+          <span class="var-k">Niveles carga</span>
+          <span class="var-v">500 / 1K / 3K / 6K / 9K / 12K</span>
+        </div>
+        <div class="var-item">
+          <span class="var-k">Timer</span>
+          <span class="var-v">Gaussian Random · media 4s ±2s</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <p class="exp-col-title">Variables de Confusión</p>
+      <div class="var-list">
+        <div class="var-item">
+          <span class="var-k">Latencia externa</span>
+          <span class="var-v">API AWS/GCP — no controlable</span>
+        </div>
+        <div class="var-item">
+          <span class="var-k">Cold start ASG</span>
+          <span class="var-v">Warmup 90 s → excluir primeros 2 min</span>
+        </div>
+        <div class="var-item">
+          <span class="var-k">Connection pool</span>
+          <span class="var-v">RDS — saturación posible en picos</span>
+        </div>
+        <div class="var-item">
+          <span class="var-k">Cache hit rate</span>
+          <span class="var-v">Varía según patrón de acceso</span>
+        </div>
+        <div class="var-item">
+          <span class="var-k">Origen</span>
+          <span class="var-v">Máquina externa · IP pública</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHART -->
+  <div class="chart-wrap reveal">
+    <div class="chart-header">
+      <div>
+        <h3 class="chart-title" id="chartTitle">Latencia end-to-end esperada vs. usuarios concurrentes</h3>
+        <p class="chart-sub" id="chartSub">Curva de referencia para validar la hipótesis de latencia del dashboard</p>
+        <p class="chart-note">Estas curvas no representan una medición ejecutada del laboratorio; muestran el comportamiento esperado que validaría la propuesta arquitectónica bajo un experimento controlado.</p>
+      </div>
+      <div class="chart-tabs">
+        <button class="chart-tab active" onclick="setTab('latencia',this)">Latencia</button>
+        <button class="chart-tab" onclick="setTab('cache',this)">Caché</button>
+        <button class="chart-tab" onclick="setTab('error',this)">Error%</button>
+      </div>
+    </div>
+    <div class="chart-meta" id="chartMeta"></div>
+    <div class="chart-canvas-wrap">
+      <canvas id="expChart" height="280"></canvas>
+    </div>
+    <div class="chart-footer">
+      <div class="chart-legend" id="chartLegend"></div>
+      <div class="chart-footer-right" id="chartFooterRight">Herramienta propuesta: Apache JMeter · Monitoreo: métricas de infraestructura y aplicación · Arquitectura: ALB + c5.xlarge (ASG 2–8) + Redis + RDS db.t3.small</div>
+    </div>
+  </div>
+
+  <!-- Flujo simulado — NO es un diagrama de flechas, es una línea de tiempo editorial -->
+  <div class="reveal" style="margin-top:2.5rem;">
+    <p style="font-family:'IBM Plex Mono',monospace;font-size:0.58rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);margin-bottom:1.5rem;">Flujo Simulado por Thread Group</p>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:14px;overflow:hidden;">
+      <div style="padding:1.5rem;background:rgba(255,255,255,0.5);">
+        <p style="font-family:'IBM Plex Mono',monospace;font-size:0.6rem;color:var(--muted);margin-bottom:0.4rem;">Paso 01</p>
+        <p style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;">Autenticación</p>
+        <p style="font-size:0.75rem;color:var(--muted);margin-top:0.5rem;line-height:1.5;">POST /auth · Token JWT · Identity Provider</p>
+      </div>
+      <div style="padding:1.5rem;background:rgba(255,255,255,0.5);">
+        <p style="font-family:'IBM Plex Mono',monospace;font-size:0.6rem;color:var(--muted);margin-bottom:0.4rem;">Paso 02</p>
+        <p style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;">Selección de Proyecto</p>
+        <p style="font-size:0.75rem;color:var(--muted);margin-top:0.5rem;line-height:1.5;">GET /projects · Gestión Estructura Org.</p>
+      </div>
+      <div style="padding:1.5rem;background:var(--ink);color:var(--cream);">
+        <p style="font-family:'IBM Plex Mono',monospace;font-size:0.6rem;opacity:0.5;margin-bottom:0.4rem;">Paso 03 — Medido</p>
+        <p style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;">Carga de Reporte</p>
+        <p style="font-size:0.75rem;opacity:0.6;margin-top:0.5rem;line-height:1.5;">GET /report · Redis → RDS · ≤200ms P95</p>
+      </div>
+      <div style="padding:1.5rem;background:rgba(255,255,255,0.5);">
+        <p style="font-family:'IBM Plex Mono',monospace;font-size:0.6rem;color:var(--muted);margin-bottom:0.4rem;">Paso 04</p>
+        <p style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;">Navegación</p>
+        <p style="font-size:0.75rem;color:var(--muted);margin-top:0.5rem;line-height:1.5;">GET /report/{id} · siguiente reporte · Gaussian wait</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<section id="escalabilidad">
+  <div class="section-header reveal">
+    <span class="section-num">08</span>
+    <h2 class="section-title">Diseño de<br><i>Escalabilidad</i></h2>
+  </div>
+
+  <div class="scale-intro reveal">
+    <div>
+      <div class="scale-callout">
+        <p class="scale-eyebrow">Escenario de validación</p>
+        <h3 class="scale-head">Pico de fin de mes con procesamiento masivo desacoplado</h3>
+        <p class="scale-body">Esta sección define el laboratorio de escalabilidad para validar la solución bajo <strong>12,000 usuarios concurrentes</strong>. No reemplaza el despliegue base mostrado arriba: propone una configuración de prueba específica para estrés con <strong>Auto Scaling Group horizontal</strong>, <strong>SQS</strong>, <strong>Redis</strong> y una <strong>RDS db.t3.medium</strong> dedicada al experimento.</p>
+        <p class="scale-note">Criterio de aceptación del laboratorio: <strong>P95 ≤ 5 s</strong>, <strong>error &lt; 2%</strong>, <strong>cola recuperable</strong> y <strong>escalamiento 2→8 sin bloqueo del sistema</strong>.</p>
+      </div>
+
+      <div class="scale-kpis">
+        <div class="scale-kpi">
+          <span class="scale-kpi-num">12K</span>
+          <span class="scale-kpi-label">Usuarios concurrentes del escenario de cierre de mes</span>
+        </div>
+        <div class="scale-kpi">
+          <span class="scale-kpi-num">2→8</span>
+          <span class="scale-kpi-label">Rango del ASG en instancias c5.xlarge para absorber el pico</span>
+        </div>
+        <div class="scale-kpi">
+          <span class="scale-kpi-num">≤5s</span>
+          <span class="scale-kpi-label">Límite funcional para latencia P95 del laboratorio</span>
+        </div>
+        <div class="scale-kpi">
+          <span class="scale-kpi-num">&lt;2%</span>
+          <span class="scale-kpi-label">Máximo de error aceptado durante la simulación</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="scale-side-stack">
+      <div class="scale-mini-card">
+        <p class="scale-mini-label">Toolchain</p>
+        <h3 class="scale-mini-title">JMeter + CloudWatch + logs SQS</h3>
+        <p class="scale-mini-body">El plan usa un Thread Group de 12K usuarios con <strong>Gaussian Random Timer (4 s ± 2 s)</strong>, mientras que el monitoreo se centra en métricas de instancias, latencia, respuestas fallidas y backlog de mensajería.</p>
+      </div>
+      <div class="scale-mini-card">
+        <p class="scale-mini-label">Configuración del laboratorio</p>
+        <h3 class="scale-mini-title">Entorno de estrés separado del estado base</h3>
+        <p class="scale-mini-body">La validación se modela con <strong>ALB + ASG 2-8 c5.xlarge + Redis + SQS + RDS db.t3.medium</strong>. Se deja explícito para no mezclar la arquitectura propuesta con la configuración particular del experimento.</p>
+      </div>
+      <div class="scale-mini-card">
+        <p class="scale-mini-label">Qué se observa</p>
+        <h3 class="scale-mini-title">Elasticidad, drenado y estabilidad funcional</h3>
+        <p class="scale-mini-body">La pregunta no es solo si sube el throughput, sino si la solución <strong>escala</strong>, <strong>drena la cola</strong> y <strong>sostiene la navegación</strong> cuando el análisis de consumo se dispara al mismo tiempo.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-wrap reveal">
+    <div class="chart-header">
+      <div>
+        <h3 class="chart-title" id="scaleChartTitle">Elasticidad esperada del ASG vs. usuarios concurrentes</h3>
+        <p class="chart-sub" id="scaleChartSub">Curvas objetivo del laboratorio de escalabilidad; no representan resultados ya ejecutados</p>
+        <p class="chart-note">Las trayectorias siguientes modelan el comportamiento que debería observarse si el procesamiento asíncrono desacopla el pico de fin de mes y el Auto Scaling Group agrega capacidad a tiempo.</p>
+      </div>
+      <div class="chart-tabs">
+        <button class="chart-tab active" onclick="setScaleTab('elasticidad',this)">Elasticidad</button>
+        <button class="chart-tab" onclick="setScaleTab('cola',this)">Cola SQS</button>
+        <button class="chart-tab" onclick="setScaleTab('p95',this)">Latencia</button>
+      </div>
+    </div>
+    <div class="chart-meta" id="scaleChartMeta"></div>
+    <div class="chart-canvas-wrap">
+      <canvas id="scaleChart" height="300"></canvas>
+    </div>
+    <div class="chart-footer">
+      <div class="chart-legend" id="scaleChartLegend"></div>
+      <div class="chart-footer-right" id="scaleChartFooterRight"></div>
+    </div>
+  </div>
+
+  <div class="scale-plan-grid reveal">
+    <div class="scale-ramp">
+      <p class="scale-panel-eyebrow">Rampa del experimento</p>
+      <h3 class="scale-panel-title">Carga por etapas y respuesta esperada</h3>
+      <div class="scale-stage-list">
+        <div class="scale-stage">
+          <span class="stage-load">Etapa 01</span>
+          <p class="stage-users">500<span>usuarios</span></p>
+          <p class="stage-cap">ASG 2 instancias</p>
+          <p class="stage-note">Condición cercana al estado normal. El backlog es marginal y la cola no domina la arquitectura.</p>
+        </div>
+        <div class="scale-stage">
+          <span class="stage-load">Etapa 02</span>
+          <p class="stage-users">1K<span>usuarios</span></p>
+          <p class="stage-cap">ASG 2 instancias</p>
+          <p class="stage-note">Se mantiene el piso de capacidad. Redis sigue absorbiendo la mayoría de lecturas frecuentes del dashboard.</p>
+        </div>
+        <div class="scale-stage">
+          <span class="stage-load">Etapa 03</span>
+          <p class="stage-users">3K<span>usuarios</span></p>
+          <p class="stage-cap">ASG 3 instancias</p>
+          <p class="stage-note">Empieza la expansión horizontal. El análisis masivo se desplaza a SQS para no competir con el path síncrono.</p>
+        </div>
+        <div class="scale-stage">
+          <span class="stage-load">Etapa 04</span>
+          <p class="stage-users">6K<span>usuarios</span></p>
+          <p class="stage-cap">ASG 5 instancias</p>
+          <p class="stage-note">La cola crece de forma controlada. El objetivo es evitar bloqueo, no eliminar totalmente la espera.</p>
+        </div>
+        <div class="scale-stage">
+          <span class="stage-load">Etapa 05</span>
+          <p class="stage-users">9K<span>usuarios</span></p>
+          <p class="stage-cap">ASG 6 instancias</p>
+          <p class="stage-note">Se tensiona la capa de aplicación y la RDS del laboratorio, pero el sistema debe seguir estable y recuperable.</p>
+        </div>
+        <div class="scale-stage">
+          <span class="stage-load">Etapa 06</span>
+          <p class="stage-users">12K<span>usuarios</span></p>
+          <p class="stage-cap">ASG 8 instancias</p>
+          <p class="stage-note">Pico objetivo del laboratorio. Se valida que el cierre de mes no colapse la navegación ni el análisis.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="scale-right-stack">
+      <div class="scale-right-panel">
+        <p class="scale-panel-eyebrow">Criterios de aceptación</p>
+        <h3 class="scale-panel-title">Qué tendría que cumplirse para dar por válida la táctica</h3>
+        <div class="scale-accept-grid">
+          <div class="scale-accept">
+            <span class="accept-k">P95</span>
+            <span class="accept-v">≤ 5,000 ms al cierre de la rampa de 12K usuarios.</span>
+          </div>
+          <div class="scale-accept">
+            <span class="accept-k">Error</span>
+            <span class="accept-v">Menor al 2% durante el pico sostenido.</span>
+          </div>
+          <div class="scale-accept">
+            <span class="accept-k">Elasticidad</span>
+            <span class="accept-v">Escalamiento visible de 2 a 8 instancias sin reinicios en cascada.</span>
+          </div>
+          <div class="scale-accept">
+            <span class="accept-k">Cola</span>
+            <span class="accept-v">Backlog recuperable después del pico, sin bloqueo del dashboard.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="scale-right-panel">
+        <p class="scale-panel-eyebrow">Tácticas activadas en el laboratorio</p>
+        <h3 class="scale-panel-title">Mecanismos que sostienen la respuesta bajo carga extrema</h3>
+        <div class="scale-tactics-grid">
+          <div class="scale-tactic">
+            <div class="scale-tactic-tag">Escalamiento horizontal</div>
+            <div class="scale-tactic-copy">CloudWatch y el ASG añaden capacidad <strong>c5.xlarge</strong> por tramos, en lugar de exigir una sola instancia sobredimensionada.</div>
+          </div>
+          <div class="scale-tactic">
+            <div class="scale-tactic-tag">Procesamiento asíncrono</div>
+            <div class="scale-tactic-copy">Los eventos masivos de análisis viajan a <strong>SQS</strong> y son consumidos por workers, desacoplando el pico del path síncrono del dashboard.</div>
+          </div>
+          <div class="scale-tactic">
+            <div class="scale-tactic-tag">Caché distribuido</div>
+            <div class="scale-tactic-copy"><strong>Redis</strong> reduce presión sobre RDS durante el pico y protege el tiempo de respuesta de las lecturas más repetidas.</div>
+          </div>
+          <div class="scale-tactic">
+            <div class="scale-tactic-tag">Separación de entorno</div>
+            <div class="scale-tactic-copy">La <strong>RDS db.t3.medium</strong> se presenta como parte del laboratorio de estrés, no como un cambio oculto en el despliegue base de la infografía.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--ink);letter-spacing:0.03em;">BITE.co</span>
+  <span>Grupo 6 · Sprint 2 · Equipo Electrochampeta</span>
+  <span>March 13, 2026 · Arquitectura de Software</span>
+</footer>
+
+<script>
+/* ═══════════════════════════════════════
+   NAV — active link on scroll
+═══════════════════════════════════════ */
+const sections = document.querySelectorAll('section[id], #hero');
+const navLinks = document.querySelectorAll('nav a');
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id);
+      });
+    }
+  });
+}, { threshold: 0.3 });
+
+sections.forEach(s => io.observe(s));
+
+/* ═══════════════════════════════════════
+   REVEAL ON SCROLL
+═══════════════════════════════════════ */
+const revealIO = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      // stagger children with data-delay
+      e.target.querySelectorAll('[data-delay]').forEach(el => {
+        el.style.transitionDelay = el.dataset.delay;
+        el.classList.add('in');
+      });
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.reveal').forEach(el => revealIO.observe(el));
+
+/* ═══════════════════════════════════════
+   COMPONENT DIAGRAM TOOLTIPS
+═══════════════════════════════════════ */
+const tooltip = document.getElementById('compTooltip');
+const wrap = tooltip ? tooltip.closest('.comp-diagram-wrap') : null;
+
+if (wrap) {
+  wrap.querySelectorAll('.comp-node').forEach(node => {
+    node.style.cursor = 'pointer';
+    node.addEventListener('mouseenter', e => {
+      const tip = node.dataset.tip;
+      if (!tip) return;
+      tooltip.textContent = tip;
+      tooltip.classList.add('show');
+    });
+    node.addEventListener('mousemove', e => {
+      const rect = wrap.getBoundingClientRect();
+      const x = e.clientX - rect.left + 12;
+      const y = e.clientY - rect.top + 12;
+      tooltip.style.left = Math.min(x, wrap.offsetWidth - 280) + 'px';
+      tooltip.style.top = y + 'px';
+    });
+    node.addEventListener('mouseleave', () => tooltip.classList.remove('show'));
+  });
+}
+
+/* ═══════════════════════════════════════
+   CHART
+═══════════════════════════════════════ */
+const USERS = [500, 1000, 3000, 6000, 9000, 12000];
+const LABEL = ['500', '1K', '3K', '6K', '9K', '12K'];
+
+const DATASETS = {
+  latencia: {
+    title: 'Latencia end-to-end esperada vs. usuarios concurrentes',
+    subtitle: 'Curva de referencia para validar la hipótesis de latencia del dashboard',
+    yMax: 480,
+    yLabel: 'Latencia (ms)',
+    unit: 'ms',
+    threshold: 200,
+    thresholdLabel: 'ASR P95 ≤ 200 ms',
+    meta: [
+      ['Escenario', 'Carga de reporte cacheado, misma arquitectura propuesta'],
+      ['Objetivo', 'Sostener P95 bajo 200 ms hasta 12K usuarios'],
+      ['Lectura', 'Degradación controlada sin romper el ASR crítico']
+    ],
+    footer: 'Herramienta propuesta: Apache JMeter · Monitoreo: métricas de infraestructura y aplicación · Arquitectura: ALB + c5.xlarge (ASG 2–8) + Redis + RDS db.t3.small',
+    annotationLabel: '12K · P95 esperado',
+    grid: [0, 100, 200, 300, 400],
+    series: [
+      { label: 'P99', data: [188, 215, 262, 308, 368, 420], color: '#B8A8D4', width: 1.6, opacity: 1 },
+      { label: 'P50', data: [120, 132, 148, 158, 166, 155], color: '#8A8A8A', width: 1.8, opacity: 1 },
+      { label: 'P95', data: [142, 155, 166, 180, 196, 200], color: '#1A1A1A', width: 2.8, opacity: 1, area: true }
+    ]
+  },
+  cache: {
+    title: 'Hit rate esperado del caché vs. usuarios concurrentes',
+    subtitle: 'El Redis absorbe la mayor parte de las lecturas repetidas del dashboard',
+    yMax: 100,
+    yLabel: 'Cache hit rate (%)',
+    unit: '%',
+    threshold: 80,
+    thresholdLabel: 'Mínimo esperado 80%',
+    meta: [
+      ['Escenario', 'Consultas repetidas a reportes frecuentes del tablero'],
+      ['Objetivo', 'Mantener la mayoría de lecturas fuera de RDS'],
+      ['Lectura', 'Se acepta una caída moderada al crecer la concurrencia']
+    ],
+    footer: 'Métrica de referencia del escenario propuesto · Redis como táctica principal para absorber lecturas · Misma arquitectura del laboratorio',
+    annotationLabel: '12K · Hit promedio esperado',
+    grid: [0, 20, 40, 60, 80, 100],
+    series: [
+      { label: 'Piso por ventana', data: [88, 89, 90, 89, 87, 84], color: '#B8A8D4', width: 1.8, opacity: 1 },
+      { label: 'Promedio', data: [92, 93, 93, 92, 90, 88], color: '#1A1A1A', width: 2.8, opacity: 1, area: true }
+    ]
+  },
+  error: {
+    title: 'Error rate esperado vs. usuarios concurrentes',
+    subtitle: 'La solución debería sostener la operación por debajo del umbral funcional',
+    yMax: 5,
+    yLabel: 'Error rate (%)',
+    unit: '%',
+    threshold: 2,
+    thresholdLabel: 'Máximo permitido 2%',
+    meta: [
+      ['Escenario', 'Mismo patrón de navegación y think time del plan de prueba'],
+      ['Objetivo', 'Conservar estabilidad funcional bajo estrés'],
+      ['Lectura', 'El pico sigue dentro del margen aceptable al cierre']
+    ],
+    footer: 'Curva objetivo para validar estabilidad funcional · Se excluye warmup inicial del ASG y se monitorean respuestas fallidas del endpoint',
+    annotationLabel: '12K · Pico esperado',
+    grid: [0, 1, 2, 3, 4, 5],
+    series: [
+      { label: 'Promedio', data: [0.10, 0.12, 0.18, 0.26, 0.41, 0.63], color: '#8A8A8A', width: 1.8, opacity: 1 },
+      { label: 'Pico', data: [0.20, 0.28, 0.42, 0.68, 1.12, 1.82], color: '#1A1A1A', width: 2.8, opacity: 1, area: true }
+    ]
+  }
+};
+
+let currentTab = 'latencia';
+
+function formatValue(value, unit) {
+  if (unit === 'ms') return `${Math.round(value)} ms`;
+  if (unit === '%') return `${value.toFixed(value < 1 ? 2 : 1)}%`;
+  if (unit === 'inst') return `${Math.round(value)} instancias`;
+  if (unit === 'msg') return `${Math.round(value)} msg`;
+  return `${Math.round(value)} ${unit}`;
+}
+
+function updateChartCopy(tab) {
+  const ds = DATASETS[tab];
+  const title = document.getElementById('chartTitle');
+  const sub = document.getElementById('chartSub');
+  const meta = document.getElementById('chartMeta');
+  const legend = document.getElementById('chartLegend');
+  const footer = document.getElementById('chartFooterRight');
+
+  if (title) title.textContent = ds.title;
+  if (sub) sub.textContent = ds.subtitle;
+  if (footer) footer.textContent = ds.footer;
+
+  if (meta) {
+    meta.innerHTML = ds.meta.map(([label, value]) => `
+      <div class="chart-meta-item">
+        <span class="chart-meta-label">${label}</span>
+        <span class="chart-meta-value">${value}</span>
+      </div>
+    `).join('');
+  }
+
+  if (legend) {
+    const threshold = `
+      <div class="leg-item">
+        <div class="leg-dash" style="border-color:#E88888;"></div>${ds.thresholdLabel}
+      </div>`;
+    legend.innerHTML = ds.series.map(series => `
+      <div class="leg-item">
+        <div class="leg-dot" style="background:${series.color};"></div>${series.label}
+      </div>
+    `).join('') + threshold;
+  }
+}
+
+function drawSmoothLine(ctx, points, color, width) {
+  if (!points.length) return;
+  ctx.beginPath();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
+  ctx.moveTo(points[0].x, points[0].y);
+  for (let i = 1; i < points.length; i++) {
+    const prev = points[i - 1];
+    const curr = points[i];
+    const cpx = (prev.x + curr.x) / 2;
+    ctx.bezierCurveTo(cpx, prev.y, cpx, curr.y, curr.x, curr.y);
+  }
+  ctx.stroke();
+}
+
+function fillSmoothArea(ctx, points, color, baseline) {
+  if (!points.length) return;
+  const gradient = ctx.createLinearGradient(0, points[0].y, 0, baseline);
+  gradient.addColorStop(0, `${color}22`);
+  gradient.addColorStop(1, `${color}03`);
+  ctx.beginPath();
+  ctx.moveTo(points[0].x, baseline);
+  ctx.lineTo(points[0].x, points[0].y);
+  for (let i = 1; i < points.length; i++) {
+    const prev = points[i - 1];
+    const curr = points[i];
+    const cpx = (prev.x + curr.x) / 2;
+    ctx.bezierCurveTo(cpx, prev.y, cpx, curr.y, curr.x, curr.y);
+  }
+  ctx.lineTo(points[points.length - 1].x, baseline);
+  ctx.closePath();
+  ctx.fillStyle = gradient;
+  ctx.fill();
+}
+
+function drawChart(tab) {
+  const canvas = document.getElementById('expChart');
+  if (!canvas) return;
+  const ds = DATASETS[tab];
+  const ctx = canvas.getContext('2d');
+  const W = canvas.clientWidth;
+  const H = 280;
+  const dpr = window.devicePixelRatio || 1;
+
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.scale(dpr, dpr);
+
+  const pad = { top: 22, right: 34, bottom: 44, left: 58 };
+  const cW = W - pad.left - pad.right;
+  const cH = H - pad.top - pad.bottom;
+
+  const xP = i => pad.left + (i / (USERS.length - 1)) * cW;
+  const yP = value => pad.top + cH - ((value - 0) / ds.yMax) * cH;
+
+  ctx.clearRect(0, 0, W, H);
+
+  const bg = ctx.createLinearGradient(0, pad.top, 0, pad.top + cH);
+  bg.addColorStop(0, 'rgba(255,255,255,0.72)');
+  bg.addColorStop(1, 'rgba(255,255,255,0.28)');
+  ctx.fillStyle = bg;
+  ctx.fillRect(pad.left, pad.top, cW, cH);
+
+  ctx.font = '9px IBM Plex Mono, monospace';
+  ctx.fillStyle = '#8A8A8A';
+  ctx.strokeStyle = 'rgba(26,26,26,0.08)';
+  ctx.lineWidth = 1;
+
+  ds.grid.forEach(value => {
+    const y = yP(value);
+    ctx.beginPath();
+    ctx.moveTo(pad.left, y);
+    ctx.lineTo(pad.left + cW, y);
+    ctx.stroke();
+    ctx.textAlign = 'right';
+    ctx.fillText(String(value), pad.left - 8, y + 3);
+  });
+
+  LABEL.forEach((label, i) => {
+    ctx.textAlign = 'center';
+    ctx.fillText(label, xP(i), H - 11);
+  });
+
+  ctx.save();
+  ctx.translate(15, pad.top + cH / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.textAlign = 'center';
+  ctx.fillText(ds.yLabel, 0, 0);
+  ctx.restore();
+
+  if (ds.threshold !== null) {
+    const ty = yP(ds.threshold);
+    ctx.setLineDash([6, 5]);
+    ctx.strokeStyle = '#E88888';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(pad.left, ty);
+    ctx.lineTo(pad.left + cW, ty);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#E88888';
+    ctx.textAlign = 'right';
+    ctx.fillText(ds.thresholdLabel, pad.left + cW, ty - 7);
+  }
+
+  ds.series.forEach(series => {
+    const points = series.data.map((value, index) => ({ x: xP(index), y: yP(value), value }));
+    if (series.area) fillSmoothArea(ctx, points, series.color, pad.top + cH);
+    drawSmoothLine(ctx, points, series.color, series.width);
+    points.forEach(point => {
+      ctx.beginPath();
+      ctx.arc(point.x, point.y, series.area ? 4.2 : 3.6, 0, Math.PI * 2);
+      ctx.fillStyle = series.color;
+      ctx.fill();
+      ctx.strokeStyle = '#F5F2EE';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    });
+  });
+
+  const focusSeries = ds.series[ds.series.length - 1];
+  const lastValue = focusSeries.data[focusSeries.data.length - 1];
+  const lx = xP(USERS.length - 1);
+  const ly = yP(lastValue);
+  const labelWidth = 150;
+  const boxX = Math.max(pad.left + 10, lx - labelWidth);
+  const boxY = Math.max(pad.top + 10, ly - 38);
+
+  ctx.fillStyle = 'rgba(26,26,26,0.88)';
+  ctx.beginPath();
+  ctx.roundRect(boxX, boxY, labelWidth, 28, 8);
+  ctx.fill();
+  ctx.fillStyle = '#F5F2EE';
+  ctx.font = '9px IBM Plex Mono, monospace';
+  ctx.textAlign = 'left';
+  ctx.fillText(`${ds.annotationLabel}: ${formatValue(lastValue, ds.unit)}`, boxX + 9, boxY + 18);
+}
+
+function setTab(tab, btn) {
+  currentTab = tab;
+  btn.closest('.chart-tabs').querySelectorAll('.chart-tab').forEach(t => t.classList.toggle('active', t === btn));
+  updateChartCopy(tab);
+  drawChart(tab);
+}
+
+
+const SCALE_DATASETS = {
+  elasticidad: {
+    title: 'Elasticidad esperada del ASG vs. usuarios concurrentes',
+    subtitle: 'La capacidad sube por tramos para absorber el pico sin alterar el despliegue base de la propuesta',
+    yMax: 9,
+    yLabel: 'Instancias activas',
+    unit: 'inst',
+    threshold: 8,
+    thresholdLabel: 'Tope del ASG: 8 instancias',
+    meta: [
+      ['Escenario', 'Laboratorio de estrés con ALB + ASG c5.xlarge (2-8) + Redis + SQS'],
+      ['Objetivo', 'Agregar capacidad antes de que la latencia funcional se dispare'],
+      ['Lectura', 'Se valida elasticidad gradual, no sobreaprovisionamiento fijo']
+    ],
+    footer: 'Configuración del laboratorio: Auto Scaling Group c5.xlarge (2-8) · Redis · SQS · RDS db.t3.medium · Región us-east-1',
+    annotationLabel: '12K · capacidad activa esperada',
+    grid: [0, 2, 4, 6, 8],
+    series: [
+      { label: 'Piso mínimo', data: [2, 2, 2, 2, 2, 2], color: '#8A8A8A', width: 1.8, opacity: 1 },
+      { label: 'Capacidad requerida', data: [2, 2, 3, 5, 7, 8], color: '#B8A8D4', width: 1.8, opacity: 1 },
+      { label: 'Instancias activas', data: [2, 2, 3, 4, 6, 8], color: '#1A1A1A', width: 2.8, opacity: 1, area: true }
+    ]
+  },
+  cola: {
+    title: 'Backlog recuperable en cola SQS durante el pico',
+    subtitle: 'La cola puede crecer, pero debe seguir siendo drenada por los workers cuando el ASG agrega capacidad',
+    yMax: 900,
+    yLabel: 'Mensajes pendientes',
+    unit: 'msg',
+    threshold: 700,
+    thresholdLabel: 'Zona recuperable ≤ 700 msg',
+    meta: [
+      ['Escenario', 'Eventos masivos de análisis enviados a SQS mientras sigue la navegación'],
+      ['Objetivo', 'Aceptar espera asíncrona sin bloquear el dashboard'],
+      ['Lectura', 'El backlog crece de forma controlada y luego se drena']
+    ],
+    footer: 'Métricas clave del laboratorio: ApproximateNumberOfMessagesVisible, AgeOfOldestMessage y tasa de drenado posterior al pico',
+    annotationLabel: '12K · backlog pico esperado',
+    grid: [0, 200, 400, 600, 800],
+    series: [
+      { label: 'Drenado tras 2 min', data: [0, 0, 30, 90, 160, 240], color: '#8A8A8A', width: 1.8, opacity: 1 },
+      { label: 'Backlog pico', data: [20, 45, 120, 280, 430, 640], color: '#1A1A1A', width: 2.8, opacity: 1, area: true }
+    ]
+  },
+  p95: {
+    title: 'Latencia P95 esperada del laboratorio de escalabilidad',
+    subtitle: 'El cierre de mes puede degradar la respuesta, pero no debería romper el criterio funcional de 5 segundos',
+    yMax: 6000,
+    yLabel: 'Latencia (ms)',
+    unit: 'ms',
+    threshold: 5000,
+    thresholdLabel: 'Criterio P95 ≤ 5 s',
+    meta: [
+      ['Escenario', 'Navegación concurrente + análisis masivo desacoplado por SQS'],
+      ['Objetivo', 'Sostener un comportamiento funcional aun en el peor pico'],
+      ['Lectura', 'La degradación es aceptable si sigue siendo estable y recuperable']
+    ],
+    footer: 'Éxito del laboratorio: P95 ≤ 5 s, error < 2% y coexistencia de dashboard y análisis masivo sin bloqueo',
+    annotationLabel: '12K · P95 esperado',
+    grid: [0, 1000, 2000, 3000, 4000, 5000, 6000],
+    series: [
+      { label: 'P99', data: [1100, 1500, 2300, 3600, 4900, 5800], color: '#B8A8D4', width: 1.6, opacity: 1 },
+      { label: 'P50', data: [320, 380, 540, 790, 980, 1180], color: '#8A8A8A', width: 1.8, opacity: 1 },
+      { label: 'P95', data: [850, 980, 1450, 2600, 3900, 4800], color: '#1A1A1A', width: 2.8, opacity: 1, area: true }
+    ]
+  }
+};
+
+let currentScaleTab = 'elasticidad';
+
+function updateScaleChartCopy(tab) {
+  const ds = SCALE_DATASETS[tab];
+  const title = document.getElementById('scaleChartTitle');
+  const sub = document.getElementById('scaleChartSub');
+  const meta = document.getElementById('scaleChartMeta');
+  const legend = document.getElementById('scaleChartLegend');
+  const footer = document.getElementById('scaleChartFooterRight');
+
+  if (title) title.textContent = ds.title;
+  if (sub) sub.textContent = ds.subtitle;
+  if (footer) footer.textContent = ds.footer;
+
+  if (meta) {
+    meta.innerHTML = ds.meta.map(([label, value]) => `
+      <div class="chart-meta-item">
+        <span class="chart-meta-label">${label}</span>
+        <span class="chart-meta-value">${value}</span>
+      </div>
+    `).join('');
+  }
+
+  if (legend) {
+    const threshold = `
+      <div class="leg-item">
+        <div class="leg-dash" style="border-color:#E88888;"></div>${ds.thresholdLabel}
+      </div>`;
+    legend.innerHTML = ds.series.map(series => `
+      <div class="leg-item">
+        <div class="leg-dot" style="background:${series.color};"></div>${series.label}
+      </div>
+    `).join('') + threshold;
+  }
+}
+
+function drawLinearLine(ctx, points, color, width, dash = []) {
+  if (!points.length) return;
+  ctx.save();
+  ctx.beginPath();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
+  ctx.setLineDash(dash);
+  ctx.moveTo(points[0].x, points[0].y);
+  for (let i = 1; i < points.length; i++) {
+    ctx.lineTo(points[i].x, points[i].y);
+  }
+  ctx.stroke();
+  ctx.restore();
+}
+
+function fillLinearArea(ctx, points, color, baseline) {
+  if (!points.length) return;
+  const gradient = ctx.createLinearGradient(0, points[0].y, 0, baseline);
+  gradient.addColorStop(0, `${color}1F`);
+  gradient.addColorStop(1, `${color}04`);
+  ctx.beginPath();
+  ctx.moveTo(points[0].x, baseline);
+  ctx.lineTo(points[0].x, points[0].y);
+  for (let i = 1; i < points.length; i++) {
+    ctx.lineTo(points[i].x, points[i].y);
+  }
+  ctx.lineTo(points[points.length - 1].x, baseline);
+  ctx.closePath();
+  ctx.fillStyle = gradient;
+  ctx.fill();
+}
+
+function drawScaleChart(tab) {
+  const canvas = document.getElementById('scaleChart');
+  if (!canvas) return;
+  const ds = SCALE_DATASETS[tab];
+  const ctx = canvas.getContext('2d');
+  const W = Math.max(canvas.parentElement ? canvas.parentElement.clientWidth : 0, canvas.clientWidth, 720);
+  const H = 340;
+  const dpr = window.devicePixelRatio || 1;
+
+  canvas.style.width = '100%';
+  canvas.style.height = `${H}px`;
+  canvas.width = Math.floor(W * dpr);
+  canvas.height = Math.floor(H * dpr);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.scale(dpr, dpr);
+
+  const pad = { top: 24, right: 40, bottom: 56, left: 78 };
+  const cW = W - pad.left - pad.right;
+  const cH = H - pad.top - pad.bottom;
+
+  const xP = i => pad.left + (i / (USERS.length - 1)) * cW;
+  const yP = value => pad.top + cH - ((value - 0) / ds.yMax) * cH;
+
+  ctx.clearRect(0, 0, W, H);
+
+  const bg = ctx.createLinearGradient(0, pad.top, 0, pad.top + cH);
+  bg.addColorStop(0, 'rgba(255,255,255,0.78)');
+  bg.addColorStop(1, 'rgba(255,255,255,0.28)');
+  ctx.fillStyle = bg;
+  ctx.fillRect(pad.left, pad.top, cW, cH);
+
+  ctx.font = '10px IBM Plex Mono, monospace';
+  ctx.fillStyle = '#8A8A8A';
+  ctx.strokeStyle = 'rgba(26,26,26,0.08)';
+  ctx.lineWidth = 1;
+
+  // Horizontal grid + y labels
+  ds.grid.forEach(value => {
+    const y = yP(value);
+    ctx.beginPath();
+    ctx.moveTo(pad.left, y);
+    ctx.lineTo(pad.left + cW, y);
+    ctx.stroke();
+    ctx.textAlign = 'right';
+    ctx.fillText(String(value), pad.left - 10, y + 3);
+  });
+
+  // Vertical guides + x labels
+  LABEL.forEach((label, i) => {
+    const x = xP(i);
+    ctx.save();
+    ctx.strokeStyle = 'rgba(26,26,26,0.05)';
+    ctx.setLineDash([3, 5]);
+    ctx.beginPath();
+    ctx.moveTo(x, pad.top);
+    ctx.lineTo(x, pad.top + cH);
+    ctx.stroke();
+    ctx.restore();
+    ctx.textAlign = 'center';
+    ctx.fillText(label, x, H - 18);
+  });
+
+  // Axes labels
+  ctx.save();
+  ctx.translate(20, pad.top + cH / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.textAlign = 'center';
+  ctx.fillText(ds.yLabel, 0, 0);
+  ctx.restore();
+
+  ctx.textAlign = 'center';
+  ctx.fillText('Usuarios concurrentes', pad.left + cW / 2, H - 4);
+
+  // Threshold line
+  if (ds.threshold !== null) {
+    const ty = yP(ds.threshold);
+    ctx.save();
+    ctx.setLineDash([7, 6]);
+    ctx.strokeStyle = '#E88888';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(pad.left, ty);
+    ctx.lineTo(pad.left + cW, ty);
+    ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = '#E88888';
+    ctx.textAlign = 'right';
+    ctx.fillText(ds.thresholdLabel, pad.left + cW, ty - 8);
+  }
+
+  // Series
+  ds.series.forEach(series => {
+    const points = series.data.map((value, index) => ({ x: xP(index), y: yP(value), value }));
+    if (series.area) fillLinearArea(ctx, points, series.color, pad.top + cH);
+    drawLinearLine(ctx, points, series.color, series.width || 2.2, series.dash || []);
+    points.forEach((point, index) => {
+      ctx.beginPath();
+      ctx.arc(point.x, point.y, series.area ? 4.6 : 4, 0, Math.PI * 2);
+      ctx.fillStyle = series.color;
+      ctx.fill();
+      ctx.strokeStyle = '#F5F2EE';
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+
+      if (index === points.length - 1) {
+        ctx.fillStyle = series.color;
+        ctx.font = '10px IBM Plex Mono, monospace';
+        ctx.textAlign = 'left';
+        const yOffset = index % 2 === 0 ? -10 : 14;
+        ctx.fillText(formatValue(point.value, ds.unit), point.x + 10, point.y + yOffset);
+      }
+    });
+  });
+
+  // Highlight card for primary series
+  const focusSeries = ds.series[ds.series.length - 1];
+  const lastValue = focusSeries.data[focusSeries.data.length - 1];
+  const lx = xP(USERS.length - 1);
+  const ly = yP(lastValue);
+  const labelWidth = 190;
+  const boxX = Math.max(pad.left + 12, lx - labelWidth);
+  const boxY = Math.max(pad.top + 12, ly - 42);
+
+  ctx.fillStyle = 'rgba(26,26,26,0.9)';
+  ctx.beginPath();
+  ctx.roundRect(boxX, boxY, labelWidth, 30, 9);
+  ctx.fill();
+  ctx.fillStyle = '#F5F2EE';
+  ctx.font = '10px IBM Plex Mono, monospace';
+  ctx.textAlign = 'left';
+  ctx.fillText(`${ds.annotationLabel}: ${formatValue(lastValue, ds.unit)}`, boxX + 10, boxY + 19);
+}
+
+function setScaleTab(tab, btn) {
+  currentScaleTab = tab;
+  btn.closest('.chart-tabs').querySelectorAll('.chart-tab').forEach(t => t.classList.toggle('active', t === btn));
+  updateScaleChartCopy(tab);
+  drawScaleChart(tab);
+}
+
+window.addEventListener('load', () => {
+  updateChartCopy(currentTab);
+  drawChart(currentTab);
+  updateScaleChartCopy(currentScaleTab);
+  drawScaleChart(currentScaleTab);
+});
+window.addEventListener('resize', () => {
+  drawChart(currentTab);
+  drawScaleChart(currentScaleTab);
+});
+</script>
+</body>
+</html>
